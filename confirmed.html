@@ -38,6 +38,7 @@ a { color: inherit; text-underline-offset: 3px; }
 h1 { font-size: clamp(32px, 7vw, 44px); line-height: 1.05; font-weight: 850; letter-spacing: -.03em; margin: 0 0 14px; text-wrap: balance; }
 p { color: var(--soft); margin: 0 0 12px; font-size: 18px; }
 footer { color: var(--soft); font-size: 15px; margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 0 8px; }
+.not { margin: 24px 8px 0; font-size: 13.5px; line-height: 1.55; color: var(--faint); }
 footer a:first-child { font-weight: 800; color: var(--accent); text-decoration: none; }
 @media (max-width: 480px) { .card { padding: 28px 22px; border-radius: 24px; } }
 </style>
@@ -52,17 +53,18 @@ footer a:first-child { font-weight: 800; color: var(--accent); text-decoration: 
     <p id="p2"></p>
   </div>
   <footer id="foot"></footer>
+  <p class="not" id="not"></p>
 </div>
 <script>
 const T = {
-  en: { h1: "You're on the list.", p1: "Thanks for confirming your email. We'll write to you when Logbi is ready, and only rarely before that.", p2: "Changed your mind? Every email has an unsubscribe link.", priv: 'Privacy notice', home: 'Back to logbi.app' },
-  pl: { h1: 'Jesteś na liście.', p1: 'Dziękujemy za potwierdzenie adresu. Napiszemy, gdy Logbi będzie gotowe – a wcześniej tylko od czasu do czasu.', p2: 'Zmiana zdania? W każdym e-mailu jest link do wypisania się.', priv: 'Informacja o prywatności', home: 'Wróć na logbi.app' },
+  en: { h1: "You're on the list.", p1: "Thanks for confirming your email. We'll write to you when Logbi is ready, and only rarely before that.", p2: "Changed your mind? Every email has an unsubscribe link.", priv: 'Privacy notice', home: 'Back to logbi.app', not: 'Logbi is a personal diary. It doesn’t give medical advice and doesn’t tell you what or how much to take. Always follow your prescriber’s instructions.' },
+  pl: { h1: 'Jesteś na liście.', p1: 'Dziękujemy za potwierdzenie adresu. Napiszemy, gdy Logbi będzie gotowe – a wcześniej tylko od czasu do czasu.', p2: 'Zmiana zdania? W każdym e-mailu jest link do wypisania się.', priv: 'Informacja o prywatności', home: 'Wróć na logbi.app', not: 'Logbi to osobisty dziennik. Nie udziela porad medycznych i nie mówi, co ani ile przyjąć. Zawsze stosuj się do zaleceń lekarza.' },
 };
 const q = new URLSearchParams(location.search).get('lang');
 const l = T[q] ? q : ((navigator.language || 'en').slice(0, 2) === 'pl' ? 'pl' : 'en');
 const t = T[l];
 document.documentElement.lang = l;
-for (const k of ['h1', 'p1', 'p2']) document.getElementById(k).textContent = t[k];
+for (const k of ['h1', 'p1', 'p2', 'not']) document.getElementById(k).textContent = t[k];
 document.getElementById('foot').innerHTML = `<a href="./?lang=${l}">${t.home}</a><a href="privacy.html?lang=${l}">${t.priv}</a>`;
 </script>
 </body>

@@ -45,6 +45,7 @@ th { background: var(--tint); color: var(--ink); font-weight: 800; font-size: 14
 td, th { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--soft); }
 tr:last-child td { border-bottom: 0; }
 #doc a { color: var(--accent); font-weight: 700; }
+.not { margin: 24px 8px 0; font-size: 13.5px; line-height: 1.55; color: var(--faint); max-width: 68ch; }
 @media (max-width: 560px) { #doc { padding: 28px 20px; border-radius: 24px; } }
 </style>
 </head>
@@ -52,6 +53,7 @@ tr:last-child td { border-bottom: 0; }
 <div class="wrap">
   <div class="top"><a class="logo" href="./" aria-label="Logbi"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#6b4cf5"/><path d="M11 9.5v15h12" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="11.5" r="2.6" fill="#ffc2a8"/></svg>Logbi</a><div class="lang" id="lang"></div></div>
   <div id="doc"></div>
+  <p class="not" id="not"></p>
 </div>
 <script>
 // Controller details: Dawid as a private person until the company exists (after gate 1).
@@ -115,11 +117,13 @@ const T = {
 <h2>5. Deine Rechte</h2><p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Widerspruch und Datenübertragbarkeit. Du kannst deine Einwilligung jederzeit über den Abmeldelink in jeder E-Mail oder per Nachricht an ${CONTACT} widerrufen; die Rechtmäßigkeit der bisherigen Verarbeitung bleibt unberührt. Du kannst dich bei einer Datenschutz-Aufsichtsbehörde beschweren, insbesondere in dem Land, in dem du wohnst oder arbeitest.</p>
 <h2>6. Sonstiges</h2><p>Die Angabe der E-Mail-Adresse ist freiwillig, ohne sie können wir dich aber nicht eintragen. Es findet keine automatisierte Entscheidungsfindung statt. Die Warteliste richtet sich nicht an Personen unter 18 Jahren.</p>` }
 };
+const NOT = { en: 'Logbi is a personal diary. It doesn’t give medical advice and doesn’t tell you what or how much to take. Always follow your prescriber’s instructions.', pl: 'Logbi to osobisty dziennik. Nie udziela porad medycznych i nie mówi, co ani ile przyjąć. Zawsze stosuj się do zaleceń lekarza.', de: 'Logbi ist ein persönliches Tagebuch. Es gibt keine medizinischen Ratschläge und sagt dir nicht, was oder wie viel du einnehmen sollst. Folge immer den Anweisungen deiner Ärztin oder deines Arztes.' };
 delete T.de; // German paused until revenue.
 const pick = () => { const q = new URLSearchParams(location.search).get('lang'); if (T[q]) return q; const n = (navigator.language || 'en').slice(0, 2); return T[n] ? n : 'en'; };
 const l = pick(), t = T[l];
 document.documentElement.lang = l; document.title = 'Logbi · ' + t.h1;
 document.getElementById('lang').innerHTML = Object.keys(T).map(k => `<a href="?lang=${k}" class="${k === l ? 'on' : ''}">${k.toUpperCase()}</a>`).join('');
+document.getElementById('not').textContent = NOT[l];
 document.getElementById('doc').innerHTML = `<h1>${t.h1}</h1><p class="meta">${t.meta}</p>${t.body}`;
 </script>
 </body>

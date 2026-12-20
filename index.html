@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Logbi: your medication, written down</title>
-<meta name="description" content="A quiet logbook for medicine you take on a schedule. Private by design: your entries are end-to-end encrypted.">
+<meta name="description" content="A quiet logbook for medicine you take on a schedule: doses, side effects, refills and spending. Your health entries stay on your phone.">
 <meta name="theme-color" content="#f3eeff">
 <!-- No external resources, no analytics, no pixels. Fonts are self-hosted. -->
 <style>
@@ -183,12 +183,30 @@ section { padding: 104px 0; }
 .never span { display: block; margin-top: 4px; color: var(--band-soft); font-size: 16.5px; }
 
 /* pricing */
+.rgrid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center; }
+#h2e em { display: block; }
+.rlist { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 22px; }
+.rlist b { display: block; font-size: 21px; font-weight: 850; letter-spacing: -.01em; }
+.rlist span { display: block; margin-top: 4px; color: var(--soft); font-size: 17px; max-width: 34em; }
+.plusnote { margin: 28px 0 0; font-size: 15px; font-weight: 800; color: var(--accent); }
+.rcard { background: var(--card); border: 1px solid var(--line); border-radius: 32px; padding: 28px; box-shadow: var(--shadow); }
+.rcard .vt { font-size: 13px; font-weight: 800; color: var(--faint); display: flex; justify-content: space-between; margin-bottom: 8px; }
+.rrow { display: flex; flex-direction: column; gap: 2px; padding: 16px 18px; border-radius: 18px; background: var(--tint); margin-top: 10px; }
+.rrow small { font-size: 13.5px; font-weight: 700; color: var(--faint); }
+.rrow b { font-size: 20px; font-weight: 850; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.rrow.tot { background: var(--accent); color: var(--accent-ink); }
+.rrow.tot small { color: color-mix(in srgb, var(--accent-ink) 80%, transparent); }
+.tier ul { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
+.tier li { display: flex; gap: 10px; align-items: flex-start; font-size: 17px; color: var(--ink); }
+.tier li svg { width: 18px; height: 18px; flex: none; margin-top: 4px; color: var(--ok); }
+.tier.plus li svg { color: var(--accent); }
+.pnote { margin: 24px 0 0; font-size: 16px; font-weight: 700; color: var(--soft); max-width: 44em; }
 .price { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 52px; }
 .tier { border-radius: 28px; padding: 32px; border: 1px solid var(--line); background: color-mix(in srgb, var(--card) 70%, transparent); }
 .tier.free { background: var(--card); box-shadow: var(--shadow); border-color: var(--accent-soft); }
 .tier h3 { font-size: 28px; font-weight: 850; letter-spacing: -.02em; }
 .tier.free h3 { color: var(--ok); }
-.tier p { margin: 10px 0 0; font-size: 19px; line-height: 1.5; color: var(--soft); }
+.tier p { margin: 18px 0 0; font-size: 19px; line-height: 1.5; color: var(--soft); }
 .end { padding-top: 0; }
 .endcard { text-align: center; padding: 72px 32px; border-radius: 40px; background: linear-gradient(150deg, #4a2fcc, #5f40e6 55%, #9a4fa6); color: #fff; }
 .endcard h2 { font-size: clamp(34px, 4.6vw, 56px); line-height: 1.05; font-weight: 850; letter-spacing: -.03em; max-width: 14em; margin: 0 auto; }
@@ -204,7 +222,8 @@ footer p { margin: 24px 0 0; font-size: 14px; color: var(--faint); max-width: 64
 @media (max-width: 960px) {
   .hero { grid-template-columns: 1fr; gap: 56px; padding: 32px 0 80px; }
   .feat { grid-template-columns: 1fr; }
-  .never, .price { grid-template-columns: 1fr; }
+  .never, .price, .rgrid { grid-template-columns: 1fr; }
+  .rgrid { gap: 40px; }
   .never { gap: 0; }
 }
 @media (max-width: 560px) {
@@ -238,6 +257,8 @@ footer p { margin: 24px 0 0; font-size: 14px; color: var(--faint); max-width: 64
   <defs>
     <symbol id="i-mark" viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#6b4cf5"/><path d="M11 9.5v15h12" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="11.5" r="2.6" fill="#ffc2a8"/></symbol>
     <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 4l16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 20c1.2-3.6 4-5 7-5s5.8 1.4 7 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 4l16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 16 16"><path d="M3.5 8.4 6.5 11.3l6-6.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-lock2" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
     <symbol id="i-nosell" viewBox="0 0 24 24"><path d="M3.5 12.5 11 5h7.5v7.5L11 20Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="15" cy="9" r="1.4" fill="currentColor"/><path d="M4 4l16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
@@ -297,8 +318,9 @@ footer p { margin: 24px 0 0; font-size: 14px; color: var(--faint); max-width: 64
 </div>
 
 <section><div class="wrap sh"><h2 id="h2a"></h2><div class="feat" id="feat"></div></div></section>
+<section><div class="wrap rgrid"><div class="sh"><h2 id="h2e"></h2><ul class="rlist" id="rlist"></ul><p class="plusnote" id="plusnote"></p></div><div class="rcard" id="rvig" aria-hidden="true"></div></div></section>
 <section class="band"><div class="wrap sh"><h2 id="h2b"></h2><ul class="never" id="never"></ul></div></section>
-<section><div class="wrap sh"><h2 id="h2c"></h2><div class="price" id="price"></div></div></section>
+<section><div class="wrap sh"><h2 id="h2c"></h2><div class="price" id="price"></div><p class="pnote" id="pnote"></p></div></section>
 <section class="end"><div class="wrap"><div class="endcard"><h2 id="h2d"></h2><p id="endp"></p><a class="btn big" href="#" id="cta"></a></div></div></section>
 
 <footer><div class="wrap"><div class="row" id="foot"></div><p id="not"></p></div></footer>
@@ -312,16 +334,16 @@ const FORM_ACTION = {
 };
 const T = {
  en: {
-  when: 'Spring 2027 · iPhone & Android',
+  when: 'Spring 2027 · iPhone first, Android later',
   h1: 'Your medication, <em>written&nbsp;down.</em>',
-  lead: 'Logbi is a quiet logbook for medicine you take on a schedule, like a weekly injection or a daily tablet. Log it in two taps, note how you feel, and bring a clear summary to your next appointment.',
-  lead2: 'Synced and end-to-end encrypted. Only you can read your entries.',
+  lead: 'Logbi is a quiet logbook for medicine you take on a schedule. Log a dose in two taps, note how you feel, keep track of refills and what you spend, and bring a clear summary to your next appointment.',
+  lead2: 'Your health entries stay on your phone. No account needed.',
   ph: 'you@example.com', btn: 'Join the waitlist',
   ct: 'Email me once when Logbi launches, plus the odd product update. Unsubscribe any time. <a href="privacy.html?lang=en">Privacy notice</a>.',
   need: 'Enter a valid email and tick the box.', ok: 'Almost there. Check your inbox to confirm.', fail: 'That didn’t go through. Check your connection and try again.',
-  chips: [['lock2', 'End-to-end encrypted'], ['eye', 'No ads or tracking'], ['nosell', 'Never sold or shared']],
+  chips: [['user', 'No account'], ['eye', 'No ads or tracking'], ['nosell', 'Never sold']],
   ls: { date: 'Thursday 17 December', now: 'now', t: 'Thursday reminder', b: 'Time for your weekly entry.',
-        yes: 'Done', later: 'In 1 hour', dt: 'Logged at 8:12', db: 'Encrypted and synced.', next: 'Next reminder: Thursday, 8:00' },
+        yes: 'Done', later: 'In 1 hour', dt: 'Logged at 8:12', db: 'Saved on this phone.', next: 'Next reminder: Thursday, 8:00' },
   cap: 'Preview with sample entries. The app arrives in spring 2027.',
   h2a: 'Three things, <em>done well.</em>',
   steps: [['Log', 'Injections or tablets on any schedule: daily, weekly, or whenever you need. With time, place and a note.'],
@@ -329,33 +351,41 @@ const T = {
           ['Share', 'A tidy summary of your own entries to show your doctor. Or export everything, any time.']],
   vig: { log: ['Log injection', 'Thu 8:12', ['Left abdomen', 'Right abdomen', 'Left thigh', 'Right thigh'], 'Save'],
          notice: ['This week', 'Dec 14–20', [['', 'Injection taken', 'Left abdomen', 'Thu'], ['o', 'Felt queasy', 'Mild · passed by evening', 'Fri'], ['g', 'Weight', '84.2 kg', 'Sat']]],
-         share: ['Summary', 'Sample', [['Period', 'Nov 20 – Dec 17'], ['Injections logged', '4 of 4'], ['Side effects noted', '3, all mild'], ['Weight', '86.0 → 84.2 kg']], ['Share PDF', 'Export all']] },
+         share: ['Summary', 'Sample', [['Period', 'Nov 20 – Dec 17'], ['Injections logged', '4'], ['Side effects noted', '3, all mild'], ['Weight, last logged', '84.2 kg']], ['Share PDF', 'Export all']] },
   h2b: 'What Logbi <em>won’t</em> do.',
   never: [['Tell you how much to take.', 'It’s a logbook. Your prescriber decides; you write it down.'],
-          ['Read your entries.', 'They’re end-to-end encrypted. Only you hold the key.'],
-          ['Sell or share your data.', 'Your health data is never sold or used for marketing.'],
-          ['Show ads or track you.', 'No ad networks, no tracking pixels, nothing to sell.']],
+          ['Ask you to sign up.', 'No account, no password. Your health entries stay on your phone.'],
+          ['Sell your data.', 'Your health entries are never sold or used for marketing.'],
+          ['Show ads or track you.', 'No ad networks, no tracking pixels.'],
+          ['Surprise you with charges.', 'We remind you before a free trial ends, and nothing that’s free today will become paid.']],
   h2c: 'Fair, <em>up front.</em>',
-  tiers: ['Free plan', 'Paid plan'],
-  price: ['Logging, reminders and exporting your data are free.',
-          'A paid plan adds extras, like the doctor summary and longer history views.'],
+  h2e: 'Know when to reorder. <em>Know what you’ve spent.</em>',
+  refill: [['Refill windows', 'Set the reorder window your pharmacy or programme uses, and get a reminder before it closes.'],
+           ['Renewals', 'Reminders for prescription and insurance renewals.'],
+           ['Spending', 'Every fill, with monthly and yearly totals, plus a yearly summary to keep with your receipts.']],
+  plusNote: 'Part of Logbi Plus.',
+  rvig: ['Refills', 'Sample', [['Refill window', 'Reorder by Thu, Jan 14'], ['Prescription renewal', 'Due Feb 2'], ['This year', '$2,694 · 7 fills']]],
+  plans: [['Free', ['Logging and reminders', 'Side effects, weight and mood', 'Supply count with a refill reminder', 'A summary for your doctor', 'Export everything'], ''],
+          ['Plus', ['Refill windows and renewals', 'Spending log and yearly summary', 'Up to 4 people on one phone', 'Longer history'], 'Monthly, yearly, or once for life.']],
+  pnote: 'Your price stays the same for as long as you’re subscribed. Exporting your data is always free.',
   cta: 'Join the waitlist',
   h2d: 'Hear first when Logbi launches.',
   not: 'Logbi is a personal diary. It doesn’t give medical advice and doesn’t tell you what or how much to take. Always follow your prescriber’s instructions.',
   foot: 'Privacy notice',
-  title: 'Logbi: your medication, written down'
+  title: 'Logbi: your medication, written down',
+  desc: 'A quiet logbook for medicine you take on a schedule: doses, side effects, refills and spending. Your health entries stay on your phone.'
  },
  pl: {
-  when: 'Wiosna 2027 · iPhone i Android',
+  when: 'Wiosna 2027 · najpierw iPhone, potem Android',
   h1: 'Twoje leki, <em>zapisane.</em>',
-  lead: 'Logbi to spokojny dziennik leków przyjmowanych według planu, na przykład zastrzyku raz w tygodniu albo codziennej tabletki. Zapisujesz w dwóch dotknięciach, notujesz samopoczucie i przynosisz lekarzowi przejrzyste podsumowanie.',
-  lead2: 'Synchronizowane i szyfrowane end-to-end. Tylko Ty możesz czytać swoje zapisy.',
+  lead: 'Logbi to spokojny dziennik leków przyjmowanych według planu. Zapisujesz w dwóch dotknięciach, notujesz samopoczucie, pilnujesz terminów zakupu i wydatków, a lekarzowi pokazujesz przejrzyste podsumowanie.',
+  lead2: 'Twoje wpisy o zdrowiu zostają w telefonie. Bez zakładania konta.',
   ph: 'twoj@email.pl', btn: 'Zapisz mnie',
   ct: 'Napiszcie raz, gdy Logbi będzie dostępne, i czasem o nowościach. Mogę się wypisać w każdej chwili. <a href="privacy.html?lang=pl">Informacja o prywatności</a>.',
   need: 'Wpisz poprawny e-mail i zaznacz zgodę.', ok: 'Prawie gotowe. Potwierdź adres w swojej skrzynce.', fail: 'Nie udało się wysłać. Sprawdź połączenie i spróbuj ponownie.',
-  chips: [['lock2', 'Szyfrowanie end-to-end'], ['eye', 'Bez reklam i śledzenia'], ['nosell', 'Nigdy nie sprzedajemy danych']],
+  chips: [['user', 'Bez konta'], ['eye', 'Bez reklam i śledzenia'], ['nosell', 'Nigdy nie sprzedajemy danych']],
   ls: { date: 'czwartek, 17 grudnia', now: 'teraz', t: 'Czwartkowe przypomnienie', b: 'Pora na cotygodniowy wpis.',
-        yes: 'Gotowe', later: 'Za godzinę', dt: 'Zapisano o 8:12', db: 'Zaszyfrowane i zsynchronizowane.', next: 'Następne przypomnienie: czwartek, 8:00' },
+        yes: 'Gotowe', later: 'Za godzinę', dt: 'Zapisano o 8:12', db: 'Zapisano w telefonie.', next: 'Następne przypomnienie: czwartek, 8:00' },
   cap: 'Podgląd z przykładowymi wpisami. Aplikacja pojawi się wiosną 2027.',
   h2a: 'Trzy rzeczy, <em>porządnie.</em>',
   steps: [['Zapisuj', 'Zastrzyki lub tabletki według dowolnego planu: codziennie, co tydzień albo w razie potrzeby. Z godziną, miejscem i notatką.'],
@@ -363,21 +393,29 @@ const T = {
           ['Pokaż', 'Przejrzyste podsumowanie Twoich zapisów dla lekarza. Albo eksport wszystkiego, kiedy chcesz.']],
   vig: { log: ['Zapisz zastrzyk', 'czw. 8:12', ['Brzuch, lewa', 'Brzuch, prawa', 'Udo, lewe', 'Udo, prawe'], 'Zapisz'],
          notice: ['Ten tydzień', '14–20 grudnia', [['', 'Zastrzyk przyjęty', 'Brzuch, lewa strona', 'czw.'], ['o', 'Mdłości', 'Łagodne · minęły wieczorem', 'pt.'], ['g', 'Waga', '84,2 kg', 'sob.']]],
-         share: ['Podsumowanie', 'Przykład', [['Okres', '20 lis – 17 gru'], ['Zapisane zastrzyki', '4 z 4'], ['Skutki uboczne', '3, łagodne'], ['Waga', '86,0 → 84,2 kg']], ['Udostępnij PDF', 'Eksportuj']] },
+         share: ['Podsumowanie', 'Przykład', [['Okres', '20 lis – 17 gru'], ['Zapisane zastrzyki', '4'], ['Skutki uboczne', '3, łagodne'], ['Waga, ostatni wpis', '84,2 kg']], ['Udostępnij PDF', 'Eksportuj']] },
   h2b: 'Czego Logbi <em>nie</em> robi.',
   never: [['Nie mówi, ile przyjąć.', 'To dziennik. Decyduje lekarz, Ty zapisujesz.'],
-          ['Nie czyta Twoich zapisów.', 'Są szyfrowane end-to-end. Klucz masz tylko Ty.'],
-          ['Nie sprzedaje Twoich danych.', 'Dane o zdrowiu nigdy nie są sprzedawane ani używane w marketingu.'],
-          ['Nie pokazuje reklam i nie śledzi.', 'Żadnych sieci reklamowych ani pikseli śledzących.']],
+          ['Nie wymaga konta.', 'Bez rejestracji i hasła. Wpisy o zdrowiu zostają w telefonie.'],
+          ['Nie sprzedaje Twoich danych.', 'Wpisy o zdrowiu nigdy nie są sprzedawane ani używane w marketingu.'],
+          ['Nie pokazuje reklam i nie śledzi.', 'Żadnych sieci reklamowych ani pikseli śledzących.'],
+          ['Nie zaskoczy Cię opłatą.', 'Przypomnimy przed końcem okresu próbnego, a nic, co dziś jest darmowe, nie stanie się płatne.']],
   h2c: 'Uczciwie, <em>od początku.</em>',
-  tiers: ['Plan bezpłatny', 'Plan płatny'],
-  price: ['Zapisywanie, przypomnienia i eksport danych są bezpłatne.',
-          'Plan płatny dodaje dodatki, takie jak podsumowanie dla lekarza czy dłuższa historia.'],
+  h2e: 'Wiesz, kiedy kupić. <em>Wiesz, ile wydajesz.</em>',
+  refill: [['Terminy zakupu', 'Ustaw, ile masz czasu na kolejne zamówienie, a przypomnimy, zanim termin minie.'],
+           ['Odnowienia', 'Przypomnienia o nowej recepcie i odnowieniu ubezpieczenia.'],
+           ['Wydatki', 'Każdy zakup, sumy miesięczne i roczne oraz roczne podsumowanie do Twoich paragonów.']],
+  plusNote: 'W ramach Logbi Plus.',
+  rvig: ['Zakupy', 'Przykład', [['Termin zakupu', 'Zamów do czw., 14 stycznia'], ['Odnowienie recepty', 'Do 2 lutego'], ['W tym roku', '2694 zł · 7 zakupów']]],
+  plans: [['Bezpłatnie', ['Zapisy i przypomnienia', 'Skutki uboczne, waga i samopoczucie', 'Zapas leku z przypomnieniem o zakupie', 'Podsumowanie dla lekarza', 'Eksport wszystkich danych'], ''],
+          ['Plus', ['Terminy zakupu i odnowienia', 'Rejestr wydatków i roczne podsumowanie', 'Do 4 osób na jednym telefonie', 'Dłuższa historia'], 'Miesięcznie, rocznie lub raz na zawsze.']],
+  pnote: 'Cena się nie zmienia, dopóki subskrybujesz. Eksport danych jest zawsze bezpłatny.',
   cta: 'Zapisz się na listę',
-  h2d: 'Dowiedz się pierwszy, gdy Logbi wystartuje.',
+  h2d: 'Napiszemy, gdy Logbi wystartuje.',
   not: 'Logbi to osobisty dziennik. Nie udziela porad medycznych i nie mówi, co ani ile przyjąć. Zawsze stosuj się do zaleceń lekarza.',
   foot: 'Informacja o prywatności',
-  title: 'Logbi: Twoje leki, zapisane'
+  title: 'Logbi: Twoje leki, zapisane',
+  desc: 'Spokojny dziennik leków przyjmowanych według planu: dawki, skutki uboczne, zakupy i wydatki. Twoje wpisy o zdrowiu zostają w telefonie.'
  }
 };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -409,7 +447,13 @@ function render(l) {
       <div class="pdf">${sh[3].map(x => `<span>${esc(x)}</span>`).join('')}</div></div>`];
   $('feat').innerHTML = t.steps.map(([h, p], i) => `<article class="f"><h3>${esc(h)}</h3><p>${esc(p)}</p>${vigs[i]}</article>`).join('');
   $('never').innerHTML = t.never.map(([a, b]) => `<li><span class="x">${icon('x')}</span><div><b>${esc(a)}</b><span>${esc(b)}</span></div></li>`).join('');
-  $('price').innerHTML = t.price.map((p, i) => `<div class="tier ${i ? '' : 'free'}"><h3>${esc(t.tiers[i])}</h3><p>${esc(p)}</p></div>`).join('');
+  $('price').innerHTML = t.plans.map(([n, items, sub], i) => `<div class="tier ${i ? 'plus' : 'free'}"><h3>${esc(n)}</h3><ul>${items.map(x => `<li>${icon('check')}${esc(x)}</li>`).join('')}</ul>${sub ? `<p>${esc(sub)}</p>` : ''}</div>`).join('');
+  $('pnote').textContent = t.pnote;
+  $('h2e').innerHTML = t.h2e; $('plusnote').textContent = t.plusNote;
+  $('rlist').innerHTML = t.refill.map(([h, p]) => `<li><b>${esc(h)}</b><span>${esc(p)}</span></li>`).join('');
+  const rv = t.rvig;
+  $('rvig').innerHTML = `<div class="vt"><span>${esc(rv[0])}</span><span>${esc(rv[1])}</span></div>` + rv[2].map(([a, b], i) => `<div class="rrow${i === 2 ? ' tot' : ''}"><small>${esc(a)}</small><b>${esc(b)}</b></div>`).join('');
+  const md = document.querySelector('meta[name="description"]'); if (md) md.content = t.desc;
   $('cta').onclick = e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => $('email').focus({ preventScroll: true }), 450); };
   $('lang').innerHTML = Object.keys(T).map(k => `<a href="?lang=${k}" class="${k === l ? 'on' : ''}"${k === l ? ' aria-current="true"' : ''}>${k.toUpperCase()}</a>`).join('');
   $('foot').innerHTML = `<a class="logo" href="./">${icon('mark', 'mark')}Logbi</a><span>© 2026 Logbi</span><a href="privacy.html?lang=${l}">${esc(t.foot)}</a><a href="mailto:hello@logbi.app">hello@logbi.app</a>`;

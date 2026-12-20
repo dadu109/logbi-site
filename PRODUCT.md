@@ -6,12 +6,12 @@
 
 web
 
-(This repo is the marketing/waitlist site at logbi.app. The Logbi app itself will ship on iPhone and Android and lives elsewhere.)
+(This repo is the marketing/waitlist site at logbi.app. The Logbi app ships iPhone first in spring 2027, with Android later, and lives in a separate private repo. `COPY-RULES.md` wins over this file where they disagree.)
 
 ## Users
-Mainly people on GLP-1 medication (e.g. weekly semaglutide or tirzepatide injections) who want to keep track of their treatment: when they injected and where, side effects like nausea or low appetite, weight, water, and how they feel. They log at home on their phone, and they want something clear to bring to their next appointment.
+People on a weekly injection or daily tablet, often paying for it themselves, who want to keep track of their treatment: when they took it and where, side effects like nausea or low appetite, weight, water, and how they feel. They log at home on their phone, and they want something clear to bring to their next appointment. The paid plan targets people who pay for their medication themselves: refills and spending.
 
-The app also supports other scheduled medication (daily tablets, as-needed doses), but that comes second and shouldn't push GLP-1 out of focus.
+The free plan serves anyone taking medicine on a schedule. This repo is public, so it never names a medicine, a brand or the drug class; specific audience notes live in the private app repo.
 
 Site visitors are possible future users who are deciding whether to join the waitlist.
 
@@ -24,11 +24,11 @@ Logbi is a quiet logbook for medication taken on a schedule. It has three jobs:
 In the waitlist phase, this site succeeds by **building a launch list**. The app is being built either way, and the list exists for launch-day downloads. The launch target is spring 2027.
 
 ## Positioning
-- **Private by design:** users create an account. Entries sync across devices and are **end-to-end encrypted**: only the user can read them, and the developer cannot. (Confirmed 2026-12-20; this replaces the earlier "no account, stays on the phone" stance.)
+- **Private by design:** no account and no sync at launch. Your health entries stay on your phone. (Decided 2026-12-20; see `COPY-RULES.md` §1.)
 - **A logbook, not an advisor:** Logbi records what you did. It never tells you what to take or how much.
-- **Nothing to sell about you:** no ads and no tracking pixels. Health data is never sold or shared for marketing.
-- **Export anytime:** users can export all their data whenever they want.
-- **Free tier + paid plan:** there is a free plan and a paid plan. Exactly what is in each is not finalised (see Capabilities and Constraints).
+- **Nothing to sell about you:** no ads and no tracking pixels. Health entries are never sold.
+- **Generous free plan, plain paid plan:** Free covers logging, reminders, side effects, weight and mood, a basic supply count with a refill reminder, a doctor summary and full export. **Logbi Plus** adds refill windows and renewal reminders, a spending log with a yearly summary, household profiles (up to 4 on one phone) and longer history. Monthly, yearly or lifetime; prices are decided but not shown on the site yet.
+- **Trust promises:** a reminder before a trial ends; your price stays the same while you're subscribed; nothing free becomes paid; export is always free. Don't add others.
 
 ## Operating Context
 - Visitors arrive at a static site (logbi.app, GitHub Pages, no build step) and join the waitlist with only an email address through a Brevo double opt-in form. There's one form per language, and they confirm on `confirmed.html`.
@@ -36,10 +36,11 @@ In the waitlist phase, this site succeeds by **building a launch list**. The app
 - The site deliberately collects no health information. The form sends only the email address and the locale.
 
 ## Capabilities and Constraints
+- **Copy rules (binding):** follow `COPY-RULES.md` (no medicine names, no dosing advice, no outcome or weight-trend claims, no medical claims).
 - **Not a medical device (binding).** Copy and UI must never imply dosing advice, diagnosis or clinical claims. Every surface carries the disclaimer that Logbi is a personal diary that gives no medical advice.
 - **Languages:** EN and PL today, chosen by `?lang=` or the browser language. DE is written but paused until there's revenue.
 - **Current site build:** no external resources, no analytics, no cookies, `noindex`. This is the current state, not a stated hard rule.
-- **Undecided:** the exact split between the free and paid plans and their prices, the exact launch date, and when the company will be formed. The site currently says logging, reminders and export are free and the paid plan adds extras such as the doctor summary and longer history; confirm this before launch.
+- **Undecided:** when to show prices on the site; when to resume the German version.
 
 ## Brand Commitments
 - Name: **Logbi**. Domain: logbi.app.
@@ -53,10 +54,10 @@ In the waitlist phase, this site succeeds by **building a launch list**. The app
 
 ## Product Principles
 1. **Record, never prescribe.** Every word and feature stays on the diary side of the medical-advice line.
-2. **Privacy is the product.** End-to-end encryption and never selling data are the core promise, not features to bury.
+2. **Privacy is the product.** Health entries on the phone, no account and never selling data are the core promise, not features to bury.
 3. **Two taps, then out of the way.** Logging has to be faster than forgetting. The app is quiet, not a coach.
 4. **Honest up front.** State what's free, what costs money and what Logbi won't do, before anyone asks.
-5. **GLP-1 first, general second.** Design for the weekly injection routine without shutting out other regimens.
+5. **Weekly routine first, general second.** Design for the weekly injection routine without shutting out other regimens.
 
 ## Accessibility & Inclusion
 No formal standard has been agreed yet. The audience includes people managing side effects such as nausea and fatigue, so readability and low cognitive load matter. Respect light and dark system themes; the site already does.

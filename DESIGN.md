@@ -1,6 +1,6 @@
 ---
 name: Logbi
-description: A quiet, private logbook for GLP-1 and other scheduled medication; waitlist site at logbi.app.
+description: A quiet, private logbook for medicine taken on a schedule; waitlist site at logbi.app.
 colors:
   ink: "#1c1640"
   ink-soft: "#4a4470"
@@ -139,7 +139,7 @@ components:
 
 **Creative North Star: "Thursday, 8:00"**
 
-Logbi looks like a calm, well-made phone app seen in morning light. It is the category standard (a friendly modern app page) done carefully, at the level of Oura and Bearable. One thing is its own: the lock-screen moment. A discreet Thursday reminder turns into "Logged · 8:12" in two taps. Everything else on the page supports that moment and the promise behind it: your entries are end-to-end encrypted, so only you can read them.
+Logbi looks like a calm, well-made phone app seen in morning light. It is the category standard (a friendly modern app page) done carefully, at the level of Oura and Bearable. One thing is its own: the lock-screen moment. A discreet Thursday reminder turns into "Logged · 8:12" in two taps. Everything else on the page supports that moment and the promise behind it: your health entries stay on your phone.
 
 The ground is a soft lavender-to-peach daylight gradient with a warm peach glow at the top right. Text is a deep ink-violet, and there is one confident violet for actions. Surfaces are white cards with generous radii and soft violet-tinted ambient shadows. Every control is a pill. In dark mode the daylight becomes a deep violet night: the glow goes away, cards darken to violet-grey, and the violet gets lighter. The system rejects the cream-paper editorial look with serifs, flat grey templated sections, and the generic phone mockup made of stacked grey cards.
 
@@ -220,7 +220,7 @@ Confident, soft, and decisive. A violet pill (`button-primary`) with 800-weight 
 The pill form. A white pill wrapper (6px inset padding, hairline border, card lift) holds a borderless 600-weight input and the violet button. On focus-within the border turns violet and a 3px Violet Mist outline appears 2px out. Below 560px it stacks vertically with a 24px radius. The consent checkbox under it uses `accent-color` violet, and the status message is 700-weight green (amber on error).
 
 ### Chips
-Quiet proof points (end-to-end encrypted, no ads or tracking, never sold or shared). A translucent card pill (color-mix with 75% card) with a hairline border, a 700-weight label, and an 18px violet line icon.
+Quiet proof points (no account, no ads or tracking, never sold). A translucent card pill (color-mix with 75% card) with a hairline border, a 700-weight label, and an 18px violet line icon.
 
 ### Cards
 Feature cards are white with 28px radius, a hairline border, card lift, and 28px padding. Each holds a 24px title, 16.5px Soft Ink copy, and an illustrative app vignette below a hairline: a header row (in-app screen name and time), Tint rows with coloured dots, site-picker tiles, or a summary sheet. Vignettes are synthetic and `aria-hidden`.

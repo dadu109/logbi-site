@@ -7,7 +7,7 @@ related_targets: ["confirmed.html","privacy.html"]
 
 # Surface: logbi.app landing (index.html), plus confirmed.html and privacy.html restyled to match
 
-Mode: Persuade. Audience: adults on weekly GLP-1 injections deciding whether to join the waitlist. Job: email sign-up (Brevo double opt-in, EN/PL). Belief to land in seconds: it's private (end-to-end encrypted: only you can read your entries; never sold, no ads). Proof available: real copy, an illustrative app UI (synthetic, labelled), no social proof (never fabricate). Constraints: not a medical device; EN+PL parity; no third-party resources (self-hosted fonts only); keep the form behaviour and the disclaimer. Quality bar: Oura and Bearable marketing sites. The user disliked: generic/templated, old-fashioned paper-and-serif, flat with no energy, and a generic phone mockup.
+Mode: Persuade. Audience: people on a weekly injection or daily tablet, often paying for it themselves, deciding whether to join the waitlist. Job: email sign-up (Brevo double opt-in, EN/PL). Belief to land in seconds: it's private (health entries stay on the phone, no account, never sold, no ads). Proof available: real copy, an illustrative app UI (synthetic, labelled), no social proof (never fabricate). Constraints: not a medical device; EN+PL parity; no third-party resources (self-hosted fonts only); keep the form behaviour and the disclaimer. Quality bar: Oura and Bearable marketing sites. The user disliked: generic/templated, old-fashioned paper-and-serif, flat with no energy, and a generic phone mockup.
 
 ## Direction contract
 
@@ -15,9 +15,9 @@ THESIS: The category standard, a friendly modern app page, executed at Oura/Bear
 
 OWN-WORLD: A soft lavender-to-peach daylight gradient ground (#efe9ff to #fff6f0, warm peach glow), deep ink-violet text (#1c1640), and one confident violet action colour (#6b4cf5). Nunito Sans (self-hosted variable, latin + latin-ext for Polish): a soft humanist sans chosen over fully rounded Nunito so the voice stays calm and adult rather than childish; weight 850 display at -.035em. Pill inputs and buttons, generous radii, soft offset shadows. Real iOS-style notification glass appears only on the lock screen.
 
-STORY: The visitor reads "made for your weekly injection, end-to-end encrypted" and sees the reminder become "Logged · 08:12" in two taps. They scan Log / Notice / Share, the "won't do" list and fair pricing, then join the waitlist from the hero or the closing band.
+STORY: The visitor reads "made for your weekly injection, your health entries stay on your phone" and sees the reminder become "Logged · 08:12" in two taps. They scan Log / Notice / Share, the "won't do" list and fair pricing, then join the waitlist from the hero or the closing band.
 
-FIRST VIEWPORT: The sketch's split. Left: headline, lead, pill email field + violet button, consent line. Right: a large lock-screen device (wallpaper gradient, 8:00 Thursday clock) with a discreet Logbi notification ("Thursday reminder", actions Done / In 1 hour) that never names the medication on a locked screen; when scrolled into view it animates once to "Logged at 8:12 · Encrypted and synced". There are privacy chips under the form.
+FIRST VIEWPORT: The sketch's split. Left: headline, lead, pill email field + violet button, consent line. Right: a large lock-screen device (wallpaper gradient, 8:00 Thursday clock) with a discreet Logbi notification ("Thursday reminder", actions Done / In 1 hour) that never names the medication on a locked screen; when scrolled into view it animates once to "Logged at 8:12 · Saved on this phone.". There are privacy chips under the form.
 
 FORM: Canon (the category standard), chosen by the user on the decision page with the steer "the phone is super generic", resolved to a lock-screen moment. seed:1ca35f2a06b02def (roll declined in favour of canon).
 
