@@ -9,7 +9,7 @@ Maintained by Dawid and Claude. When a rule changes, change it here with a date.
 | Topic | Current decision | Notes |
 |---|---|---|
 | What it is | A logbook: record, remind, display, export. | Not an advisor, coach or calculator. |
-| Where data lives (v1) | **On the phone only. No account.** | Planned: optional end-to-end encrypted sync is a *later* version. **Open question for Dawid** (see §5). |
+| Where data lives (v1) | **On the phone only. No account.** | **Decided 2026-12-20.** Encrypted sync between devices is planned for a later version as a paid Plus feature. Don't advertise it on the site yet. Switching phones is covered by an encrypted export/import. |
 | Free | Logging, reminders, exporting your own data. | Never put someone's own records behind a paywall. |
 | Paid ("Plus") | Extras, e.g. the doctor summary (first one free), cost and refill log, supply counts, household profiles, longer history. | Don't print prices on the site yet. "A paid plan" / "small subscription or one-time purchase" is fine. |
 | Launch | Spring 2027, iPhone and Android. | No exact date on the site. |
@@ -43,6 +43,7 @@ These protect us from being classed as a medical device and from EU rules on adv
 
 ## 5. Open questions (ask Dawid, don't decide in copy)
 
-- **Accounts and E2E-encrypted sync at launch?** This needs a backend (it isn't zero-cost), GDPR work for health data, and more build time. Until Dawid confirms, the site should say "Your entries stay on your phone. No account needed."
+- ~~Accounts and E2E sync at launch?~~ Decided 2026-12-20: no. See §1. Site copy: "Your entries stay on your phone. No account needed."
+
 - Exact free/paid split and prices.
 - German version: written, paused until there's revenue.
