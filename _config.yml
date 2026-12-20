@@ -1,0 +1,7 @@
+# GitHub Pages: don't publish internal docs on logbi.app (they stay visible in the GitHub repo).
+exclude:
+  - README.md
+  - PRODUCT.md
+  - DESIGN.md
+  - COPY-RULES.md
+  - reviews

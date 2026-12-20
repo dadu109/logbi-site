@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-20T18:30:00Z",
+  "title": "Design System: Logbi",
+  "extensions": {
+    "colorMeta": {
+      "violet": { "role": "primary", "displayName": "Logbook Violet", "canonical": "#6b4cf5", "dark": "#9c87ff", "tonalRamp": ["#1e1250", "#2f1c84", "#4a2fcc", "#6b4cf5", "#9c87ff", "#b9a8ff", "#d9cfff", "#f1edff"] },
+      "violet-soft": { "role": "primary", "displayName": "Violet Mist", "canonical": "#e9e3ff", "dark": "#2d2660" },
+      "ink": { "role": "neutral", "displayName": "Ink Violet", "canonical": "#1c1640", "dark": "#f1edff", "tonalRamp": ["#1c1640", "#2f2852", "#4a4470", "#615c86", "#9a93c2", "#c2bbe4", "#e6e0f7", "#f4f0ff"] },
+      "ink-soft": { "role": "neutral", "displayName": "Soft Ink", "canonical": "#4a4470", "dark": "#c2bbe4" },
+      "ink-faint": { "role": "neutral", "displayName": "Faint Ink", "canonical": "#615c86", "dark": "#9a93c2" },
+      "daylight-lavender": { "role": "neutral", "displayName": "Daylight Lavender", "canonical": "#f1ecff", "dark": "#15112b" },
+      "daylight-peach": { "role": "neutral", "displayName": "Daylight Peach", "canonical": "#fff5ee", "dark": "#1d1426" },
+      "peach-glow": { "role": "neutral", "displayName": "Peach Glow", "canonical": "#ffd9c7", "dark": "transparent" },
+      "card": { "role": "neutral", "displayName": "Card White", "canonical": "#ffffff", "dark": "#211c3c" },
+      "line": { "role": "neutral", "displayName": "Hairline", "canonical": "#e6e0f7", "dark": "#2f2852" },
+      "tint": { "role": "neutral", "displayName": "Tint", "canonical": "#f4f0ff", "dark": "#2a2449" },
+      "ok-green": { "role": "semantic", "displayName": "Logged Green", "canonical": "#0f7550", "dark": "#5fd3a3", "tonalRamp": ["#062e20", "#0a4a33", "#0f7550", "#138a5e", "#5fd3a3", "#9fe6c6", "#c9f1de", "#dff5ea"] },
+      "warn-amber": { "role": "semantic", "displayName": "Won't Amber", "canonical": "#b4561f", "dark": "#ffab7a", "tonalRamp": ["#3d1d0a", "#6b3313", "#b4561f", "#d9733a", "#ffab7a", "#ffc7a6", "#ffdcc6", "#ffeadc"] },
+      "night-band": { "role": "neutral", "displayName": "Night Band", "canonical": "#1c1640", "dark": "#0d0a1e" },
+      "mark-peach": { "role": "brand", "displayName": "Mark Peach", "canonical": "#ffc2a8" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero h1 only; emphasis via upright violet <em>." },
+      "headline": { "displayName": "Headline", "purpose": "Section h2s; end card up to 56px." },
+      "title": { "displayName": "Title", "purpose": "Card titles (24px) and pricing tiers (28px)." },
+      "lead": { "displayName": "Lead", "purpose": "Hero lead in Soft Ink; second lead line at 800 in Ink." },
+      "body": { "displayName": "Body", "purpose": "Running copy; 17px on confirmed/privacy and under 560px." },
+      "label": { "displayName": "Label", "purpose": "Chips, launch pill, language switch, consent." },
+      "button": { "displayName": "Button", "purpose": "Pill buttons; 18px on the large end-card button." }
+    },
+    "shadows": [
+      { "name": "card-lift", "value": "0 1px 2px rgba(40,24,110,.06), 0 12px 32px -8px rgba(60,40,140,.16)", "dark": "0 1px 2px rgba(0,0,0,.3), 0 16px 40px -10px rgba(0,0,0,.55)", "purpose": "Cards, email field, active language pill, free tier." },
+      { "name": "device-drop", "value": "0 50px 90px -30px rgba(50,30,130,.55), 0 18px 40px -20px rgba(50,30,130,.4)", "dark": "0 50px 90px -30px rgba(0,0,0,.7), 0 18px 40px -20px rgba(0,0,0,.5)", "purpose": "Lock-screen device only." },
+      { "name": "notification-float", "value": "0 8px 24px -12px rgba(30,10,90,.35)", "purpose": "Lock-screen notifications." }
+    ],
+    "glass": [
+      { "name": "notification-glass", "value": "background: rgba(255,255,255,.62); backdrop-filter: blur(22px) saturate(1.6)", "purpose": "Lock-screen notifications only." }
+    ],
+    "gradients": [
+      { "name": "daylight-ground", "value": "radial-gradient(1100px 700px at 85% -5%, var(--glow), transparent 60%), linear-gradient(170deg, var(--bg-a) 0%, var(--bg-b) 55%, var(--bg-a) 100%) fixed", "purpose": "Page background on every page." },
+      { "name": "end-card", "value": "linear-gradient(150deg, #4a2fcc, #5f40e6 55%, #9a4fa6)", "purpose": "Closing call-to-action card." },
+      { "name": "lock-wallpaper", "value": "radial-gradient(120% 70% at 20% 10%, #b9a6ff 0%, transparent 55%), radial-gradient(90% 60% at 90% 55%, #ffb08f 0%, transparent 60%), radial-gradient(100% 60% at 10% 100%, #7c5cf0 0%, transparent 65%), #8d72f2", "purpose": "Lock-screen wallpaper." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(.16, 1, .3, 1)", "purpose": "Lock-screen drop, tap ring and settle." },
+      { "name": "control-feedback", "value": "transform .15s ease, filter .15s ease", "purpose": "Button hover brightness and active scale .97." },
+      { "name": "lock-moment", "value": "drop .7s @.2s; tap 1s @1.8s; press .35s @2.05s; swap @2.55s; settle .6s; next drop .7s @3.2s", "purpose": "The one authored moment; plays once at 60% visibility; reduced motion shows end state." }
+    ],
+    "breakpoints": [
+      { "name": "stack", "value": "960px" },
+      { "name": "mobile", "value": "560px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Violet pill; the only action colour.",
+      "html": "<button class=\"ds-btn\">Join the waitlist</button>",
+      "css": ".ds-btn { border: 0; cursor: pointer; background: #6b4cf5; color: #fff; font: 800 17px 'Nunito Sans', -apple-system, sans-serif; padding: 14px 26px; border-radius: 999px; white-space: nowrap; transition: transform .15s ease, filter .15s ease; } .ds-btn:hover { filter: brightness(1.08); } .ds-btn:active { transform: scale(.97); } .ds-btn:focus-visible { outline: 3px solid #6b4cf5; outline-offset: 3px; } .ds-btn[disabled] { opacity: .6; cursor: progress; }"
+    },
+    {
+      "name": "Button on Gradient",
+      "kind": "button",
+      "refersTo": "button-on-gradient",
+      "description": "Inverted white pill used on the violet end card.",
+      "html": "<div class=\"ds-end\"><a class=\"ds-btn-inv\" href=\"#\">Join the waitlist</a></div>",
+      "css": ".ds-end { padding: 32px; border-radius: 40px; background: linear-gradient(150deg, #4a2fcc, #5f40e6 55%, #9a4fa6); text-align: center; } .ds-btn-inv { display: inline-block; text-decoration: none; background: #fff; color: #3a22b8; font: 800 18px 'Nunito Sans', -apple-system, sans-serif; padding: 18px 34px; border-radius: 999px; transition: transform .15s ease, filter .15s ease; } .ds-btn-inv:hover { filter: brightness(1.08); } .ds-btn-inv:active { transform: scale(.97); } .ds-btn-inv:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Email Field",
+      "kind": "input",
+      "refersTo": "email-field",
+      "description": "Pill wrapper holding the email input and the violet button.",
+      "html": "<div class=\"ds-field\"><input type=\"email\" placeholder=\"you@example.com\" aria-label=\"Email\"><button class=\"ds-field-btn\">Join</button></div>",
+      "css": ".ds-field { display: flex; gap: 8px; padding: 6px; max-width: 560px; background: #fff; border: 1px solid #e6e0f7; border-radius: 999px; box-shadow: 0 1px 2px rgba(40,24,110,.06), 0 12px 32px -8px rgba(60,40,140,.16); } .ds-field input { flex: 1; min-width: 0; border: 0; background: transparent; color: #1c1640; font: 600 17px 'Nunito Sans', -apple-system, sans-serif; padding: 12px 18px; border-radius: 999px; } .ds-field input::placeholder { color: #615c86; font-weight: 400; } .ds-field input:focus { outline: none; } .ds-field:focus-within { border-color: #6b4cf5; outline: 3px solid #e9e3ff; outline-offset: 2px; } .ds-field-btn { border: 0; cursor: pointer; background: #6b4cf5; color: #fff; font: 800 17px 'Nunito Sans', -apple-system, sans-serif; padding: 14px 26px; border-radius: 999px; } .ds-field-btn:hover { filter: brightness(1.08); } .ds-field-btn:active { transform: scale(.97); }"
+    },
+    {
+      "name": "Privacy Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Translucent pill proof point with a violet line icon.",
+      "html": "<span class=\"ds-chip\"><svg viewBox=\"0 0 24 24\"><rect x=\"6.5\" y=\"2.5\" width=\"11\" height=\"19\" rx=\"2.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M10.5 18h3\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>Stays on your phone</span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 8px; font: 700 14.5px 'Nunito Sans', -apple-system, sans-serif; color: #1c1640; background: rgba(255,255,255,.75); border: 1px solid #e6e0f7; padding: 7px 14px 7px 10px; border-radius: 999px; } .ds-chip svg { width: 18px; height: 18px; color: #6b4cf5; }"
+    },
+    {
+      "name": "Feature Card",
+      "kind": "card",
+      "refersTo": "feature-card",
+      "description": "White rounded card with title, copy and an illustrative app vignette row.",
+      "html": "<div class=\"ds-card\"><h3>Log</h3><p>A dose in two taps, with time, place and a note.</p><div class=\"ds-vig\"><div class=\"ds-row\"><span class=\"ds-dot\"></span><div><b>Injection</b><small>Left abdomen</small></div><time>Thu 8:12</time></div></div></div>",
+      "css": ".ds-card { background: #fff; border: 1px solid #e6e0f7; border-radius: 28px; padding: 28px; box-shadow: 0 1px 2px rgba(40,24,110,.06), 0 12px 32px -8px rgba(60,40,140,.16); font-family: 'Nunito Sans', -apple-system, sans-serif; color: #1c1640; max-width: 360px; } .ds-card h3 { margin: 0; font-size: 24px; font-weight: 850; letter-spacing: -.02em; } .ds-card p { margin: 8px 0 0; color: #4a4470; font-size: 16.5px; line-height: 1.55; } .ds-vig { margin-top: 24px; padding-top: 20px; border-top: 1px solid #e6e0f7; } .ds-row { display: flex; align-items: center; gap: 10px; background: #f4f0ff; border-radius: 14px; padding: 10px 12px; font-size: 14px; } .ds-row b { display: block; font-weight: 800; } .ds-row small { color: #615c86; font-size: 12.5px; } .ds-row time { margin-left: auto; color: #615c86; font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; } .ds-dot { width: 10px; height: 10px; border-radius: 50%; background: #6b4cf5; flex: none; }"
+    },
+    {
+      "name": "Language Switch",
+      "kind": "nav",
+      "refersTo": "chip",
+      "description": "Pill language switch; active language is a lifted white pill.",
+      "html": "<nav class=\"ds-lang\"><a class=\"on\" href=\"#\">EN</a><a href=\"#\">PL</a></nav>",
+      "css": ".ds-lang { display: flex; gap: 2px; font: 700 14px 'Nunito Sans', -apple-system, sans-serif; } .ds-lang a { text-decoration: none; color: #615c86; padding: 7px 10px; border-radius: 999px; } .ds-lang a:hover { color: #1c1640; } .ds-lang a:focus-visible { outline: 3px solid #6b4cf5; outline-offset: 3px; } .ds-lang a.on { color: #1c1640; background: #fff; box-shadow: 0 1px 2px rgba(40,24,110,.06), 0 12px 32px -8px rgba(60,40,140,.16); }"
+    },
+    {
+      "name": "Lock-Screen Notification",
+      "kind": "custom",
+      "refersTo": "lock-screen-moment",
+      "description": "Signature: discreet frosted reminder on the lavender-peach wallpaper; never names the medication.",
+      "html": "<div class=\"ds-wall\"><div class=\"ds-note\"><div class=\"ds-nh\">LOGBI<time>now</time></div><p class=\"ds-nt\">Thursday reminder</p><p class=\"ds-nb\">Time for your weekly entry.</p><div class=\"ds-acts\"><span class=\"yes\">Done</span><span>In 1 hour</span></div></div></div>",
+      "css": ".ds-wall { padding: 24px 12px; border-radius: 32px; background: radial-gradient(120% 70% at 20% 10%, #b9a6ff 0%, transparent 55%), radial-gradient(90% 60% at 90% 55%, #ffb08f 0%, transparent 60%), radial-gradient(100% 60% at 10% 100%, #7c5cf0 0%, transparent 65%), #8d72f2; max-width: 340px; font-family: 'Nunito Sans', -apple-system, sans-serif; } .ds-note { color: #1c1640; background: rgba(255,255,255,.62); -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6); border-radius: 24px; padding: 13px 14px; box-shadow: 0 8px 24px -12px rgba(30,10,90,.35); } .ds-nh { display: flex; font-size: 12.5px; font-weight: 700; color: #4a4470; } .ds-nh time { margin-left: auto; font-weight: 600; } .ds-nt { margin: 6px 0 0; font-size: 16px; font-weight: 800; } .ds-nb { margin: 1px 0 0; font-size: 14.5px; line-height: 1.35; color: #3a3460; } .ds-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; } .ds-acts span { text-align: center; font-size: 14px; font-weight: 800; padding: 9px 6px; border-radius: 14px; background: rgba(255,255,255,.7); color: #1c1640; } .ds-acts .yes { background: #1c1640; color: #fff; }"
+    },
+    {
+      "name": "Won't-Do Item",
+      "kind": "custom",
+      "refersTo": "wont-do-band",
+      "description": "Item in the single dark band: amber X disc, bold refusal, soft explanation.",
+      "html": "<div class=\"ds-band\"><div class=\"ds-never\"><span class=\"ds-x\"><svg viewBox=\"0 0 16 16\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg></span><div><b>No account</b><span>Nothing to sign up for.</span></div></div></div>",
+      "css": ".ds-band { background: #1c1640; color: #f3efff; border-radius: 40px; padding: 40px; font-family: 'Nunito Sans', -apple-system, sans-serif; } .ds-never { display: flex; gap: 16px; padding: 22px 0; border-top: 1px solid rgba(255,255,255,.12); } .ds-x { width: 36px; height: 36px; flex: none; border-radius: 50%; background: rgba(255,255,255,.08); display: grid; place-items: center; color: #ffab7a; } .ds-x svg { width: 16px; height: 16px; } .ds-never b { display: block; font-size: 21px; font-weight: 800; letter-spacing: -.01em; } .ds-never div > span { display: block; margin-top: 4px; color: #bdb4e6; font-size: 16.5px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Thursday, 8:00",
+    "overview": "Logbi looks like a calm, well-made phone app seen in morning light. It is the category standard (a friendly modern app page) done carefully, at the level of Oura and Bearable. One thing is its own: the lock-screen moment. A discreet Thursday reminder turns into \"Logged · 8:12\" in two taps. Everything else on the page supports that moment and the promise behind it: your data stays private on your phone.\n\nThe ground is a soft lavender-to-peach daylight gradient with a warm peach glow at the top right. Text is a deep ink-violet, and there is one confident violet for actions. Surfaces are white cards with generous radii and soft violet-tinted ambient shadows. Every control is a pill. In dark mode the daylight becomes a deep violet night: the glow goes away, cards darken to violet-grey, and the violet gets lighter. The system rejects the cream-paper editorial look with serifs, flat grey templated sections, and the generic phone mockup made of stacked grey cards.",
+    "keyCharacteristics": [
+      "Daylight gradient ground (lavender to peach) with white, softly lifted cards",
+      "One violet action colour; green only for \"done/free\", amber only for \"won't/error\"",
+      "Nunito Sans in a single family, heavy display weight (850) with tight negative tracking",
+      "Pills for every control; large rounded cards; one dark band per page",
+      "A single authored motion moment (the lock-screen reminder), played once"
+    ],
+    "rules": [
+      { "name": "The One Violet Rule", "body": "Violet is the only colour that means \"act\" or \"you are here\". Green means done or free, amber means refused or error, and nothing else gets a hue.", "section": "colors" },
+      { "name": "The Daylight Ground Rule", "body": "Pages sit on the lavender-to-peach gradient with a fixed attachment, never on flat white. White is for cards.", "section": "colors" },
+      { "name": "The Heavy-But-Soft Rule", "body": "Headings are always 850 weight with negative tracking and `text-wrap: balance`. Never use a second display face or italic for emphasis: emphasis means violet colour.", "section": "typography" },
+      { "name": "The Glass-Only-On-Glass Rule", "body": "`backdrop-filter` blur (22px, saturate 1.6) belongs only on the lock screen, where iOS really uses it. Page cards are opaque or color-mix translucent, never frosted.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do set every page on the daylight gradient (#f1ecff to #fff5ee, 170deg, fixed) with the #ffd9c7 top-right glow, and ship both light and dark token sets through `prefers-color-scheme`.",
+      "Do keep violet (#6b4cf5 / #9c87ff) as the only action and emphasis colour, and emphasise headline words with upright violet `<em>`.",
+      "Do set headings in Nunito Sans 850 with -0.02em to -0.035em tracking and balanced wrapping.",
+      "Do make every control a pill (999px) and every container a large rounded card (28 to 40px) with a 1px hairline and the card-lift shadow.",
+      "Do self-host fonts (latin + latin-ext) so Polish renders in the same face.",
+      "Do keep motion to one authored moment that plays once on view and resolves to a still end state under reduced motion.",
+      "Do label app UI as illustrative, and keep the lock screen discreet (\"Thursday reminder\", never a drug name)."
+    ],
+    "donts": [
+      "Don't return to cream paper, serif display type, or the green editorial palette.",
+      "Don't use a generic phone mockup with stacked grey placeholder cards. The device exists only to show the lock-screen moment.",
+      "Don't use frosted glass outside the lock screen.",
+      "Don't introduce a second accent hue, or use green or amber decoratively.",
+      "Don't use more than one dark band per page.",
+      "Don't add testimonials, user counts, ratings, or badges. None exist."
+    ]
+  }
+}
