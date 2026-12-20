@@ -4,136 +4,232 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Logbi: a calm, private medication diary</title>
-<!-- DRAFT for preview only. No external resources, no analytics, no pixels (GDPR / launch plan). -->
+<title>Logbi: your medication, written down</title>
+<meta name="description" content="A quiet logbook for medicine you take on a schedule. Private by design: your entries stay on your phone.">
+<!-- No external resources, no analytics, no pixels. -->
 <style>
-:root { color-scheme: light dark; --bg: #fbfaf7; --card: #ffffff; --ink: #1c1c1a; --muted: #66645f; --line: #e6e3dc; --accent: #2a6f5f; --accent-ink: #ffffff; }
-@media (prefers-color-scheme: dark) { :root { --bg: #141413; --card: #1d1d1b; --ink: #f0eee9; --muted: #a29f98; --line: #2f2e2b; --accent: #5fb39f; --accent-ink: #0e1f1b; } }
+:root {
+  color-scheme: light dark;
+  --paper: #f5f1e8; --sheet: #fffdf8; --ink: #1d1f1b; --soft: #5d5a52; --faint: #8f8a7e;
+  --rule: #e3dccd; --green: #24604f; --green-ink: #fffdf8; --mark: #c8553d;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Charter, "Bitstream Charter", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #151613; --sheet: #1d1e1a; --ink: #eeeae0; --soft: #aaa597; --faint: #7d796d;
+          --rule: #2f2f29; --green: #7cc2ab; --green-ink: #10211b; --mark: #e58a73; }
+}
 * { box-sizing: border-box; }
-body { margin: 0; font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
-.wrap { max-width: 720px; margin: 0 auto; padding: 24px 22px 40px; }
-.top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
-.logo { font-weight: 750; font-size: 20px; letter-spacing: -0.02em; }
-.logo span { color: var(--accent); }
-.lang a { color: var(--muted); text-decoration: none; font-size: 14px; margin-left: 10px; }
-.lang a.on { color: var(--ink); font-weight: 650; }
-h1 { font-size: clamp(30px, 6vw, 44px); line-height: 1.12; letter-spacing: -0.03em; margin: 0 0 16px; }
-.lead { font-size: 19px; color: var(--muted); margin: 0 0 28px; }
-ul.f { list-style: none; padding: 0; margin: 0 0 30px; display: grid; gap: 10px; }
-ul.f li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; display: flex; gap: 12px; }
-ul.f li b { display: block; }
-ul.f .i { font-size: 20px; line-height: 1.3; }
-.not { border-left: 3px solid var(--line); padding: 4px 0 4px 14px; color: var(--muted); font-size: 15px; margin: 0 0 30px; }
-form { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
-form h2 { margin: 0 0 4px; font-size: 20px; } form p.s { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
-.row { display: flex; gap: 8px; flex-wrap: wrap; }
-input[type=email] { flex: 1 1 240px; font: inherit; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
-button { font: inherit; font-weight: 650; padding: 11px 18px; border-radius: 10px; border: 0; background: var(--accent); color: var(--accent-ink); cursor: pointer; }
-button:disabled { opacity: .5; cursor: not-allowed; }
-label.c { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--muted); margin-top: 14px; }
-label.c input { margin-top: 4px; width: 16px; height: 16px; flex: none; accent-color: var(--accent); }
-.msg { font-size: 14px; margin-top: 10px; color: var(--accent); min-height: 1em; }
-footer { color: var(--muted); font-size: 13px; margin-top: 40px; display: flex; flex-wrap: wrap; gap: 14px; }
-footer a { color: var(--muted); }
-.draft { background: #fff4d6; color: #5c4400; font-size: 13px; padding: 8px 12px; text-align: center; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+/* header */
+header { display: flex; justify-content: space-between; align-items: baseline; padding: 28px 0 0; }
+.logo { font: 600 26px/1 var(--serif); letter-spacing: -0.01em; text-decoration: none; }
+.logo i { font-style: italic; color: var(--green); }
+.lang { font-size: 14px; color: var(--faint); }
+.lang a { text-decoration: none; color: var(--faint); padding: 4px 2px; }
+.lang a.on { color: var(--ink); border-bottom: 1.5px solid var(--ink); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 64px; align-items: center; padding: 72px 0 88px; }
+.kicker { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); margin: 0 0 22px; }
+.kicker b { color: var(--green); font-weight: 600; }
+h1 { font: 500 clamp(44px, 6.4vw, 76px)/1.02 var(--serif); letter-spacing: -0.025em; margin: 0 0 26px; }
+h1 em { font-style: italic; color: var(--green); }
+.lead { font-size: 19px; color: var(--soft); max-width: 31em; margin: 0 0 34px; }
+
+form { max-width: 470px; }
+.field { display: flex; background: var(--sheet); border: 1.5px solid var(--ink); border-radius: 999px; padding: 5px; }
+.field input { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; color: var(--ink); padding: 10px 16px; outline: none; }
+.field input::placeholder { color: var(--faint); }
+.field:focus-within { box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 25%, transparent); }
+.field button { border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); font: 600 15px var(--sans); padding: 0 22px; cursor: pointer; white-space: nowrap; }
+.field button:hover { background: var(--green); color: var(--green-ink); }
+label.c { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; line-height: 1.5; color: var(--soft); margin: 14px 4px 0; }
+label.c input { margin: 3px 0 0; width: 16px; height: 16px; flex: none; accent-color: var(--green); }
+.msg { font-size: 14px; margin: 10px 4px 0; min-height: 1.4em; color: var(--green); font-weight: 600; }
+.msg.err { color: var(--mark); }
+
+/* phone mock */
+.phone { justify-self: center; width: 100%; max-width: 330px; background: var(--ink); border-radius: 46px; padding: 11px;
+         box-shadow: 0 40px 80px -30px rgba(40,35,20,.35), 0 0 0 1px rgba(0,0,0,.05); transform: rotate(2deg); }
+.screen { background: var(--sheet); border-radius: 36px; padding: 22px 18px 20px; min-height: 560px; position: relative; overflow: hidden; }
+.notch { width: 92px; height: 26px; background: var(--ink); border-radius: 20px; margin: -10px auto 18px; }
+@media (prefers-color-scheme: dark) { .phone, .notch { background: #3a3a33; } }
+.s-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+.s-title { font: 600 24px/1.1 var(--serif); }
+.s-sub { font-size: 12px; color: var(--faint); }
+.next { margin: 14px 0 18px; border-radius: 16px; background: var(--green); color: var(--green-ink); padding: 12px 14px; font-size: 13px; line-height: 1.35; }
+.next b { display: block; font-size: 15px; }
+.day { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); margin: 14px 0 6px; }
+.entry { display: grid; grid-template-columns: 10px 1fr auto; gap: 10px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: 13.5px; line-height: 1.35; }
+.entry:last-child { border-bottom: 0; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); transform: translateY(-1px); }
+.dot.o { background: transparent; border: 1.5px solid var(--mark); }
+.dot.g { background: var(--faint); }
+.entry small { display: block; color: var(--faint); font-size: 12px; }
+.entry time { font-size: 12px; color: var(--faint); font-variant-numeric: tabular-nums; }
+
+/* sections */
+section { padding: 84px 0; border-top: 1px solid var(--rule); }
+.sh { display: grid; grid-template-columns: 1fr 2fr; gap: 64px; }
+h2 { font: 500 clamp(30px, 3.6vw, 42px)/1.1 var(--serif); letter-spacing: -0.02em; margin: 0; }
+h2 em { font-style: italic; color: var(--green); }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+.steps div { border-top: 1.5px solid var(--ink); padding-top: 14px; }
+.steps .n { font: italic 500 15px var(--serif); color: var(--green); }
+.steps h3 { font: 600 18px/1.3 var(--sans); margin: 6px 0 6px; }
+.steps p { margin: 0; color: var(--soft); font-size: 15.5px; }
+.never { list-style: none; margin: 0; padding: 0; }
+.never li { font: 400 clamp(21px, 2.4vw, 27px)/1.35 var(--serif); padding: 16px 0; border-bottom: 1px solid var(--rule); display: flex; gap: 18px; align-items: baseline; }
+.never li::before { content: "—"; color: var(--mark); flex: none; }
+.never li span { color: var(--soft); font: 15px/1.5 var(--sans); display: block; margin-top: 4px; }
+.price p { font-size: 18px; color: var(--soft); margin: 0 0 14px; max-width: 34em; }
+.price p:first-child { color: var(--ink); }
+.cta { display: inline-block; margin-top: 10px; font-weight: 600; text-decoration: none; border-bottom: 1.5px solid currentColor; color: var(--green); }
+
+footer { border-top: 1px solid var(--rule); padding: 30px 0 46px; font-size: 13.5px; color: var(--faint); }
+footer .row { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 14px; }
+footer a { color: var(--soft); }
+footer p { margin: 0; max-width: 46em; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; gap: 56px; padding: 48px 0 64px; }
+  .phone { transform: none; max-width: 300px; }
+  .sh { grid-template-columns: 1fr; gap: 28px; }
+  .steps { grid-template-columns: 1fr; gap: 26px; }
+  section { padding: 60px 0; }
+}
+@media (max-width: 420px) {
+  .field { flex-direction: column; border-radius: 18px; gap: 6px; }
+  .field button { padding: 12px; border-radius: 13px; }
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><div class="logo">Log<span>bi</span></div><div class="lang" id="lang"></div></div>
-  <h1 id="h1"></h1>
-  <p class="lead" id="lead"></p>
-  <ul class="f" id="features"></ul>
-  <p class="not" id="not"></p>
-  <form id="form" novalidate>
-    <h2 id="fh"></h2>
-    <p class="s" id="fs"></p>
-    <div class="row"><input type="email" id="email" required autocomplete="email"><button id="btn" type="submit"></button></div>
-    <label class="c"><input type="checkbox" id="consent" required><span id="ct"></span></label>
-    <div class="msg" id="msg" role="status"></div>
-  </form>
-  <footer id="foot"></footer>
+  <header><a class="logo" href="./" aria-label="Logbi">Log<i>bi</i></a><nav class="lang" id="lang"></nav></header>
+
+  <div class="hero">
+    <div>
+      <p class="kicker" id="kicker"></p>
+      <h1 id="h1"></h1>
+      <p class="lead" id="lead"></p>
+      <form id="form" novalidate>
+        <div class="field"><input type="email" id="email" required autocomplete="email" aria-label="Email"><button id="btn" type="submit"></button></div>
+        <label class="c"><input type="checkbox" id="consent" required><span id="ct"></span></label>
+        <div class="msg" id="msg" role="status"></div>
+      </form>
+    </div>
+    <div class="phone" aria-hidden="true"><div class="screen"><div class="notch"></div><div id="mock"></div></div></div>
+  </div>
 </div>
+
+<section><div class="wrap sh"><h2 id="h2a"></h2><div class="steps" id="steps"></div></div></section>
+<section><div class="wrap sh"><h2 id="h2b"></h2><ul class="never" id="never"></ul></div></section>
+<section><div class="wrap sh"><h2 id="h2c"></h2><div class="price" id="price"></div></div></section>
+
+<footer><div class="wrap"><div class="row" id="foot"></div><p id="not"></p></div></footer>
+
 <script>
-// Brevo (EU, DPA in its Terms). One double-opt-in form per language, each posting to list "Logbi waitlist" (id 4)
-// with its own confirmation template (EN id 1, PL id 2, DE id 3). Paste each form's action URL
-// (https://….sibforms.com/serve/…) here. Captcha off; the only field is EMAIL. Each form also adds to its language list (Logbi waitlist EN/PL/DE).
+// Brevo double opt-in forms (EU). One form per language; each adds to "Logbi waitlist" + its language list.
 const FORM_ACTION = {
   en: 'https://7c05ad68.sibforms.com/serve/MUIFAOk-m90QHM_V5RMcDL74VV28pCbQeC_-uxK0nntMtnhKvGKdls8QCRHjjXfzeldr-ZN5sfdBDVVp6b2ZNlbpTHtnYDe8coMyIWMuFl3pKiL4kiBpPlz5kcRAG3HKTRiXoq3E7FIJf6OFFK0E7LaHQcHxJx70acvrnm-JaKEjrrxa6588e0T412w1PVqB7irnDPBugjmHU5KFag==',
   pl: 'https://7c05ad68.sibforms.com/serve/MUIFAG7DQuJaaMsps0Om_p0iyRQmGrRLOzuHcGyaDqZI8ozsDNHd6QJ_hdrJALPnmaJqgdjGdnW5z2UFVKAgjJ1y-5CoG5j4wO5NSCzPnme3OtE6doyZz0J_9sID29vOJW7oEJW-_ey1wXIdrCg9I9Bqf_IguKPZEvkxod5BD-WOLoHw-Aueo1GbkW4Hw-FY9LBJEKOnBxByC4FiwQ==',
-  // DE paused until revenue (no Impressum / service address yet). Keep the URL for later.
-  de_paused: 'https://7c05ad68.sibforms.com/serve/MUIFALVyILAujQ_krB1zs7B8JXWtpfxM6d3uOkeiuM5K5J6OvNEthfjeXRnx8eh-zd5Tff_Jj0PIwfeBlLE0qvQqDy8ZuP5kOu0qr0BtEFnSqh2smnXbyatMZowxL2dK_8AvA06gk49vYePtEYT90p_1VtGgBLKIxQhUFxCT_27tIcKXHoNfrFxNclPYHu_8maoW6pe8Uaq0cXMujg==',
+  // DE paused until revenue. Form URL kept in the business-ideas repo landing draft.
 };
-// Until the company is registered (after gate 1), the controller is the founder as a private person, with a service (c/o) address, not a home address.
-// After registration: company name sp. z o.o., address, KRS; tell subscribers the list moved.
-const COMPANY = 'Logbi';
 const T = {
  en: {
-  draft: 'Draft preview: not public. Copy pending legal review.',
-  h1: 'A calm, private diary for your weekly or daily medication.',
-  lead: 'Log injections or tablets on any schedule, see how you feel over time, and bring a clear summary to your doctor. Your data stays on your phone.',
-  f: [['🗓','Any schedule','Daily, every few days, weekly, or flexible. You set it, and the app reminds you.'],
-      ['📈','One timeline','Side effects, weight and how you feel, side by side.'],
-      ['📄','Ready for your appointment','A clean report of your own records to share with your doctor.'],
-      ['🔒','Private by design','No account, no ads, no tracking. Your data stays on your device.'],
-      ['🤝','Honest pricing','Logging and exporting your data are free, forever.']],
-  not: 'This app is a diary. It does not give medical advice or tell you how much to take. Always follow your prescriber\'s instructions.',
-  fh: 'Join the waitlist', fs: 'We\'ll email you once when the app launches. We\'ll send a confirmation email first.',
-  ph: 'Your email', btn: 'Join', ct: 'Send me an email when the app launches, and occasional product updates. I can unsubscribe at any time. See the <a href="privacy.html?lang=en">privacy notice</a>.',
-  need: 'Please enter a valid email and tick the box.', ok: 'Check your inbox to confirm your email.', off: 'Preview mode: the form is not connected yet.',
-  foot: ['Privacy notice', 'Imprint']
+  kicker: '<b>Coming spring 2027</b> · iPhone &amp; Android',
+  h1: 'Your medication, <em>written&nbsp;down.</em>',
+  lead: 'Logbi is a quiet logbook for medicine you take on a schedule, like a weekly injection or a daily tablet. Log it in two taps, note how you feel, and bring a clear summary to your next appointment.',
+  ph: 'you@example.com', btn: 'Join the waitlist',
+  ct: 'Email me once when Logbi launches, plus the odd product update. Unsubscribe any time. <a href="privacy.html?lang=en">Privacy notice</a>.',
+  need: 'Enter a valid email and tick the box.', ok: 'Almost there. Check your inbox to confirm.',
+  mock: { title: 'This week', sub: 'Dec 16–22',
+    next: ['Next: Thursday, 8:00', 'Weekly injection · reminder on'],
+    days: [['Thursday', [['', 'Injection taken', 'Left abdomen', '8:12'], ['g', 'Water', '1.8 l', '21:00']]],
+           ['Friday', [['o', 'Felt queasy after lunch', 'Mild · passed by evening', '14:30']]],
+           ['Saturday', [['g', 'Weight', '84.2 kg', '7:45'], ['o', 'Low appetite', 'Note: smaller dinner', '19:10']]],
+           ['Sunday', [['g', 'Feeling', 'Good energy, long walk', '18:00']]]] },
+  h2a: 'Three things, <em>done well.</em>',
+  steps: [['Log', 'Injections or tablets on any schedule: daily, weekly, or whenever you need. With time, place and a note.'],
+          ['Notice', 'Side effects, weight and how you feel, on one timeline next to what you took.'],
+          ['Share', 'A tidy summary of your own entries to show your doctor. Or export everything, any time.']],
+  h2b: 'What Logbi <em>won’t</em> do.',
+  never: [['Tell you how much to take.', 'It’s a logbook. Your prescriber decides; you write it down.'],
+          ['Make you create an account.', 'Open the app and start. No sign-up, no password.'],
+          ['Send your entries anywhere.', 'Your health data stays on your phone. We never see it.'],
+          ['Show ads or track you.', 'No ad networks, no tracking pixels, nothing to sell.']],
+  h2c: 'Fair, <em>up front.</em>',
+  price: ['Logging, reminders and exporting your data are free. Forever.',
+          'Optional extras, like the doctor summary and longer history views, will be a small subscription or a one-time purchase.'],
+  cta: 'Join the waitlist ↑',
+  not: 'Logbi is a personal diary. It doesn’t give medical advice and doesn’t tell you what or how much to take. Always follow your prescriber’s instructions.',
+  foot: 'Privacy notice'
  },
  pl: {
-  draft: 'Wersja robocza: niepubliczna. Teksty czekają na weryfikację prawną.',
-  h1: 'Spokojny, prywatny dziennik leków przyjmowanych co tydzień lub codziennie.',
-  lead: 'Zapisuj zastrzyki lub tabletki według dowolnego harmonogramu, obserwuj swoje samopoczucie i pokaż lekarzowi przejrzyste podsumowanie. Twoje dane zostają w telefonie.',
-  f: [['🗓','Dowolny harmonogram','Codziennie, co kilka dni, co tydzień lub elastycznie. Ty ustawiasz, aplikacja przypomina.'],
-      ['📈','Jedna oś czasu','Skutki uboczne, waga i samopoczucie obok siebie.'],
-      ['📄','Gotowe na wizytę','Przejrzysty raport z Twoich zapisów do pokazania lekarzowi.'],
-      ['🔒','Prywatność od podstaw','Bez konta, bez reklam, bez śledzenia. Dane zostają na Twoim urządzeniu.'],
-      ['🤝','Uczciwe zasady','Zapisywanie i eksport danych są bezpłatne. Na zawsze.']],
-  not: 'Ta aplikacja to dziennik. Nie udziela porad medycznych i nie mówi, ile przyjąć. Zawsze stosuj się do zaleceń lekarza.',
-  fh: 'Zapisz się na listę oczekujących', fs: 'Napiszemy raz, gdy aplikacja będzie dostępna. Najpierw wyślemy e-mail z prośbą o potwierdzenie.',
-  ph: 'Twój e-mail', btn: 'Zapisz mnie', ct: 'Chcę otrzymać e-mail, gdy aplikacja będzie dostępna, oraz okazjonalne informacje o produkcie. Mogę zrezygnować w każdej chwili. Zobacz <a href="privacy.html?lang=pl">informację o prywatności</a>.',
-  need: 'Wpisz poprawny e-mail i zaznacz zgodę.', ok: 'Sprawdź skrzynkę i potwierdź adres e-mail.', off: 'Podgląd: formularz nie jest jeszcze podłączony.',
-  foot: ['Informacja o prywatności', 'Dane firmy']
- },
- de: {
-  draft: 'Entwurf: nicht öffentlich. Texte werden noch rechtlich geprüft.',
-  h1: 'Ein ruhiges, privates Tagebuch für deine wöchentliche oder tägliche Medikation.',
-  lead: 'Erfasse Injektionen oder Tabletten in jedem Rhythmus, sieh, wie es dir über die Zeit geht, und nimm eine übersichtliche Zusammenfassung mit zu deinem Arzttermin. Deine Daten bleiben auf deinem Handy.',
-  f: [['🗓','Jeder Rhythmus','Täglich, alle paar Tage, wöchentlich oder flexibel. Du legst ihn fest, die App erinnert dich.'],
-      ['📈','Eine Zeitachse','Nebenwirkungen, Gewicht und Befinden nebeneinander.'],
-      ['📄','Bereit für den Arzttermin','Ein übersichtlicher Bericht deiner eigenen Einträge für deine Ärztin oder deinen Arzt.'],
-      ['🔒','Privat von Anfang an','Kein Konto, keine Werbung, kein Tracking. Deine Daten bleiben auf deinem Gerät.'],
-      ['🤝','Faire Preise','Erfassen und Exportieren deiner Daten sind kostenlos. Für immer.']],
-  not: 'Diese App ist ein Tagebuch. Sie gibt keine medizinischen Ratschläge und sagt dir nicht, wie viel du nehmen sollst. Folge immer den Anweisungen deiner Ärztin oder deines Arztes.',
-  fh: 'Auf die Warteliste', fs: 'Wir schreiben dir einmal, wenn die App verfügbar ist. Zuerst bekommst du eine Bestätigungs-E-Mail.',
-  ph: 'Deine E-Mail', btn: 'Eintragen', ct: 'Ich möchte eine E-Mail erhalten, wenn die App verfügbar ist, sowie gelegentliche Produktneuigkeiten. Abmeldung jederzeit möglich. Siehe <a href="privacy.html?lang=de">Datenschutzhinweise</a>.',
-  need: 'Bitte gib eine gültige E-Mail ein und setze das Häkchen.', ok: 'Bitte bestätige deine E-Mail-Adresse in deinem Postfach.', off: 'Vorschau: Das Formular ist noch nicht verbunden.',
-  foot: ['Datenschutz', 'Impressum']
+  kicker: '<b>Wiosna 2027</b> · iPhone i Android',
+  h1: 'Twoje leki, <em>zapisane.</em>',
+  lead: 'Logbi to spokojny dziennik leków przyjmowanych według planu, na przykład zastrzyku raz w tygodniu albo codziennej tabletki. Zapisujesz w dwóch dotknięciach, notujesz samopoczucie i przynosisz lekarzowi przejrzyste podsumowanie.',
+  ph: 'twoj@email.pl', btn: 'Zapisz mnie',
+  ct: 'Napiszcie raz, gdy Logbi będzie dostępne, i czasem o nowościach. Mogę się wypisać w każdej chwili. <a href="privacy.html?lang=pl">Informacja o prywatności</a>.',
+  need: 'Wpisz poprawny e-mail i zaznacz zgodę.', ok: 'Prawie gotowe. Potwierdź adres w swojej skrzynce.',
+  mock: { title: 'Ten tydzień', sub: '16–22 grudnia',
+    next: ['Następny: czwartek, 8:00', 'Zastrzyk raz w tygodniu · przypomnienie włączone'],
+    days: [['Czwartek', [['', 'Zastrzyk przyjęty', 'Brzuch, lewa strona', '8:12'], ['g', 'Woda', '1,8 l', '21:00']]],
+           ['Piątek', [['o', 'Mdłości po obiedzie', 'Łagodne · minęły wieczorem', '14:30']]],
+           ['Sobota', [['g', 'Waga', '84,2 kg', '7:45'], ['o', 'Mały apetyt', 'Notatka: mniejsza kolacja', '19:10']]],
+           ['Niedziela', [['g', 'Samopoczucie', 'Dużo energii, długi spacer', '18:00']]]] },
+  h2a: 'Trzy rzeczy, <em>porządnie.</em>',
+  steps: [['Zapisuj', 'Zastrzyki lub tabletki według dowolnego planu: codziennie, co tydzień albo w razie potrzeby. Z godziną, miejscem i notatką.'],
+          ['Obserwuj', 'Skutki uboczne, waga i samopoczucie na jednej osi czasu, obok tego, co przyjęto.'],
+          ['Pokaż', 'Przejrzyste podsumowanie Twoich zapisów dla lekarza. Albo eksport wszystkiego, kiedy chcesz.']],
+  h2b: 'Czego Logbi <em>nie</em> robi.',
+  never: [['Nie mówi, ile przyjąć.', 'To dziennik. Decyduje lekarz, Ty zapisujesz.'],
+          ['Nie wymaga konta.', 'Otwierasz aplikację i zaczynasz. Bez rejestracji i hasła.'],
+          ['Nie wysyła Twoich zapisów.', 'Dane o zdrowiu zostają w telefonie. My ich nie widzimy.'],
+          ['Nie pokazuje reklam i nie śledzi.', 'Żadnych sieci reklamowych ani pikseli śledzących.']],
+  h2c: 'Uczciwie, <em>od początku.</em>',
+  price: ['Zapisywanie, przypomnienia i eksport danych są bezpłatne. Na zawsze.',
+          'Dodatki, takie jak podsumowanie dla lekarza czy dłuższa historia, będą w niewielkiej subskrypcji lub jednorazowym zakupie.'],
+  cta: 'Zapisz się na listę ↑',
+  not: 'Logbi to osobisty dziennik. Nie udziela porad medycznych i nie mówi, co ani ile przyjąć. Zawsze stosuj się do zaleceń lekarza.',
+  foot: 'Informacja o prywatności'
  }
 };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-delete T.de; // German paused until revenue (Impressum needs a service address). Translations kept for later.
 const pick = () => { const q = new URLSearchParams(location.search).get('lang'); if (T[q]) return q; const n = (navigator.language || 'en').slice(0, 2); return T[n] ? n : 'en'; };
+const $ = id => document.getElementById(id);
 function render(l) {
   const t = T[l]; document.documentElement.lang = l;
-  const set = (id, v) => document.getElementById(id).textContent = v;
-  set('h1', t.h1); set('lead', t.lead); set('not', t.not); set('fh', t.fh); set('fs', t.fs); set('btn', t.btn);
-  document.getElementById('email').placeholder = t.ph;
-  document.getElementById('ct').innerHTML = t.ct; // static, trusted copy above
-  document.getElementById('features').innerHTML = t.f.map(([i, h, d]) => `<li><span class="i" aria-hidden="true">${i}</span><span><b>${esc(h)}</b>${esc(d)}</span></li>`).join('');
-  document.getElementById('lang').innerHTML = Object.keys(T).map(k => `<a href="?lang=${k}" class="${k === l ? 'on' : ''}">${k.toUpperCase()}</a>`).join('');
-  document.getElementById('foot').innerHTML = `<span>© 2027 ${esc(COMPANY)}</span><a href="privacy.html?lang=${l}">${esc(t.foot[0])}</a><a href="mailto:hello@logbi.app">hello@logbi.app</a>`;
-  document.getElementById('form').onsubmit = async e => {
+  // Static, trusted copy above: innerHTML is used only for strings defined in this file.
+  ['kicker', 'h1', 'h2a', 'h2b', 'h2c'].forEach(k => $(k).innerHTML = t[k]);
+  $('ct').innerHTML = t.ct;
+  $('lead').textContent = t.lead; $('btn').textContent = t.btn; $('not').textContent = t.not; $('email').placeholder = t.ph;
+  const m = t.mock;
+  $('mock').innerHTML = `<div class="s-top"><span class="s-title">${esc(m.title)}</span><span class="s-sub">${esc(m.sub)}</span></div>
+    <div class="next"><b>${esc(m.next[0])}</b>${esc(m.next[1])}</div>` +
+    m.days.map(([d, es]) => `<div class="day">${esc(d)}</div>` + es.map(([k, a, b, tm]) =>
+      `<div class="entry"><span class="dot ${k}"></span><span>${esc(a)}<small>${esc(b)}</small></span><time>${esc(tm)}</time></div>`).join('')).join('');
+  $('steps').innerHTML = t.steps.map(([h, p], i) => `<div><span class="n">0${i + 1}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+  $('never').innerHTML = t.never.map(([a, b]) => `<li><div>${esc(a)}<span>${esc(b)}</span></div></li>`).join('');
+  $('price').innerHTML = t.price.map(p => `<p>${esc(p)}</p>`).join('') + `<a class="cta" href="#">${esc(t.cta)}</a>`;
+  $('price').querySelector('.cta').onclick = e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => $('email').focus(), 400); };
+  $('lang').innerHTML = Object.keys(T).map(k => `<a href="?lang=${k}" class="${k === l ? 'on' : ''}">${k.toUpperCase()}</a>`).join(' · ');
+  $('foot').innerHTML = `<span>© 2026 Logbi</span><a href="privacy.html?lang=${l}">${esc(t.foot)}</a><a href="mailto:hello@logbi.app">hello@logbi.app</a>`;
+  $('form').onsubmit = async e => {
     e.preventDefault();
-    const em = document.getElementById('email'), c = document.getElementById('consent'), m = document.getElementById('msg');
-    if (!em.checkValidity() || !em.value || !c.checked) { m.textContent = t.need; return; }
-    if (!FORM_ACTION[l]) { m.textContent = t.off; return; }
-    // Only email + language are sent. No health questions, by design.
+    const em = $('email'), c = $('consent'), msg = $('msg');
+    msg.classList.remove('err');
+    if (!em.value || !em.checkValidity() || !c.checked) { msg.textContent = t.need; msg.classList.add('err'); return; }
+    // Only the email address is sent. No health questions, by design.
     const body = new URLSearchParams({ EMAIL: em.value, email_address_check: '', locale: l });
-    try { await fetch(FORM_ACTION[l], { method: 'POST', body, mode: 'no-cors' }); m.textContent = t.ok; em.value = ''; c.checked = false; } catch { m.textContent = t.need; }
+    try { await fetch(FORM_ACTION[l], { method: 'POST', body, mode: 'no-cors' }); msg.textContent = t.ok; em.value = ''; c.checked = false; }
+    catch { msg.textContent = t.need; msg.classList.add('err'); }
   };
 }
 render(pick());
