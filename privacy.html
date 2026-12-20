@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Logbi · Privacy notice (waitlist)</title>
+<style>
+:root { --ink:#1f2328; --muted:#57606a; --line:#d0d7de; --bg:#fff; --accent:#257de0; }
+@media (prefers-color-scheme: dark) { :root { --ink:#e6edf3; --muted:#9da7b3; --line:#30363d; --bg:#0d1117; --accent:#338ced; } }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 -apple-system, "Segoe UI", Roboto, sans-serif; }
+.wrap { max-width:720px; margin:0 auto; padding:32px 20px 64px; }
+.top { display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; }
+.logo { font-weight:750; font-size:22px; text-decoration:none; color:var(--ink); } .logo span { color:var(--accent); }
+.lang a { color:var(--muted); text-decoration:none; font-size:14px; margin-left:10px; } .lang a.on { color:var(--ink); font-weight:650; }
+h1 { font-size:28px; line-height:1.25; } h2 { font-size:18px; margin-top:28px; }
+.meta { color:var(--muted); font-size:14px; } .draft { background:#fff4d6; color:#5c4400; border-radius:6px; padding:8px 12px; font-size:14px; }
+@media (prefers-color-scheme: dark) { .draft { background:#3a2e0a; color:#f2d98d; } }
+td, th { text-align:left; vertical-align:top; padding:6px 8px; border-bottom:1px solid var(--line); font-size:15px; }
+table { border-collapse:collapse; width:100%; } a { color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="logo" href="./">Log<span>bi</span></a><div class="lang" id="lang"></div></div>
+  <div id="doc"></div>
+</div>
+<script>
+// Controller details: Dawid as a private person until the company exists (after gate 1).
+// No postal address yet (cost decision 2026-12-20): contact by email; add a c/o address when DE launches or the company exists.
+const CONTROLLER_NAME = 'Dawid Miczek';
+const CONTROLLER_ADDRESS = '';
+const CONTACT = 'hello@logbi.app';
+const UPDATED = '2026-12-20';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const C = `${esc(CONTROLLER_NAME)}${CONTROLLER_ADDRESS ? ', ' + esc(CONTROLLER_ADDRESS) : ''} (Poland), <a href="mailto:${CONTACT}">${CONTACT}</a>`;
+const T = {
+ en: { draft: 'Draft: pending legal review. Not yet public.', h1: 'Privacy notice for the Logbi waitlist', meta: `Last updated ${UPDATED}`, body: `
+<p>This notice explains how we handle your data when you join the waitlist for Logbi, a diary app for medication taken on a schedule. The waitlist collects <b>only your email address</b>. Please don't send us any information about your health.</p>
+<h2>1. Who is responsible</h2><p>The controller is ${C}. Logbi is being prepared for launch by a private person. Once a company is set up to publish the app, it will take over the waitlist; we will tell you by email beforehand, and you can unsubscribe at any time.</p>
+<h2>2. What we collect and why</h2><table>
+<tr><th>Data</th><th>Purpose</th><th>Legal basis</th></tr>
+<tr><td>Email address; the language version you signed up from</td><td>Tell you when the app launches and send occasional product updates</td><td>Your consent (GDPR Art. 6(1)(a))</td></tr>
+<tr><td>Time of sign-up and confirmation, IP address, and the confirmation click</td><td>Prove that you consented (double opt-in) and prevent abuse</td><td>Our legitimate interest in demonstrating consent (Art. 6(1)(f)) and our legal obligation (Art. 7(1))</td></tr>
+<tr><td>Basic email statistics (delivered, opened, clicked)</td><td>Know whether the emails reach people</td><td>Legitimate interest (Art. 6(1)(f)); you can object at any time</td></tr>
+</table>
+<p>Our email provider may derive an approximate location (country or city) from the IP address. We do not use it to profile you. We do not sell your data, use advertising trackers, or combine the list with other data.</p>
+<h2>3. Who processes it for us</h2><ul>
+<li><b>Brevo SAS</b> (France): sends the confirmation and update emails and stores the list on servers in the EU. Some of its sub-processors operate outside the EEA, under the EU Standard Contractual Clauses or the EU-US Data Privacy Framework.</li>
+<li><b>Hostinger</b> (Lithuania): hosts our mailbox, so if you write to us, your message is stored in the EU (Germany).</li>
+<li><b>GitHub</b> (GitHub, Inc., USA): serves this website. Like any web server it processes your IP address to deliver the page; we don't use cookies or analytics on it.</li></ul>
+<h2>4. How long we keep it</h2><p>Until you unsubscribe or withdraw consent, and at the latest 6 months after the app launches or after we stop the project. Proof of consent is kept for as long as we may need to show it (up to 3 years after you unsubscribe).</p>
+<h2>5. Your rights</h2><p>You can ask for access to, correction or deletion of your data, restrict or object to its processing, and receive it in a portable format. You can withdraw consent at any time with the unsubscribe link in every email or by writing to ${CONTACT}; this doesn't affect processing before you withdrew. You can complain to a supervisory authority: in Poland the President of the Personal Data Protection Office (UODO, uodo.gov.pl), or the authority where you live or work.</p>
+<h2>6. Other</h2><p>Providing your email is voluntary, but without it we can't add you to the waitlist. We make no automated decisions about you. The waitlist is not intended for people under 18.</p>` },
+ pl: { draft: 'Wersja robocza: przed weryfikacją prawną. Jeszcze niepubliczna.', h1: 'Informacja o prywatności – lista oczekujących Logbi', meta: `Ostatnia aktualizacja ${UPDATED}`, body: `
+<p>Ta informacja wyjaśnia, jak przetwarzamy Twoje dane, gdy zapisujesz się na listę oczekujących aplikacji Logbi – dziennika leków przyjmowanych według harmonogramu. Zbieramy <b>wyłącznie Twój adres e-mail</b>. Prosimy, nie przesyłaj nam żadnych informacji o swoim zdrowiu.</p>
+<h2>1. Administrator</h2><p>Administratorem danych jest ${C}. Logbi przygotowuje do startu osoba fizyczna. Gdy powstanie spółka, która wyda aplikację, przejmie ona listę; uprzedzimy Cię o tym e-mailem, a z listy możesz wypisać się w każdej chwili.</p>
+<h2>2. Jakie dane i w jakim celu</h2><table>
+<tr><th>Dane</th><th>Cel</th><th>Podstawa prawna</th></tr>
+<tr><td>Adres e-mail; wersja językowa formularza</td><td>Powiadomienie o starcie aplikacji i okazjonalne informacje o produkcie</td><td>Twoja zgoda (art. 6 ust. 1 lit. a RODO)</td></tr>
+<tr><td>Czas zapisu i potwierdzenia, adres IP, kliknięcie w link potwierdzający</td><td>Wykazanie zgody (podwójne potwierdzenie) i ochrona przed nadużyciami</td><td>Prawnie uzasadniony interes w wykazaniu zgody (art. 6 ust. 1 lit. f) oraz obowiązek z art. 7 ust. 1 RODO</td></tr>
+<tr><td>Podstawowe statystyki e-maili (dostarczenie, otwarcie, kliknięcie)</td><td>Sprawdzenie, czy wiadomości docierają</td><td>Prawnie uzasadniony interes (art. 6 ust. 1 lit. f); możesz wnieść sprzeciw w każdej chwili</td></tr>
+</table>
+<p>Nasz dostawca poczty może ustalić przybliżoną lokalizację (kraj lub miasto) na podstawie adresu IP. Nie używamy jej do profilowania. Nie sprzedajemy danych, nie używamy reklamowych narzędzi śledzących i nie łączymy listy z innymi danymi.</p>
+<h2>3. Kto przetwarza dane w naszym imieniu</h2><ul>
+<li><b>Brevo SAS</b> (Francja): wysyła e-maile potwierdzające i informacyjne oraz przechowuje listę na serwerach w UE. Część jego podwykonawców działa poza EOG na podstawie standardowych klauzul umownych UE lub ramowego porozumienia UE–USA w sprawie ochrony danych.</li>
+<li><b>Hostinger</b> (Litwa): obsługuje naszą skrzynkę pocztową; jeśli do nas napiszesz, wiadomość jest przechowywana w UE (Niemcy).</li>
+<li><b>GitHub</b> (GitHub, Inc., USA): udostępnia tę stronę. Jak każdy serwer WWW przetwarza Twój adres IP, aby wyświetlić stronę; nie używamy na niej plików cookie ani analityki.</li></ul>
+<h2>4. Jak długo</h2><p>Do czasu wypisania się lub cofnięcia zgody, najdłużej 6 miesięcy od startu aplikacji lub od zakończenia projektu. Dowód zgody przechowujemy tak długo, jak możemy potrzebować go wykazać (do 3 lat od wypisania).</p>
+<h2>5. Twoje prawa</h2><p>Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, sprzeciwu oraz przenoszenia danych. Zgodę możesz cofnąć w każdej chwili linkiem w każdym e-mailu lub pisząc na ${CONTACT}; nie wpływa to na zgodność z prawem wcześniejszego przetwarzania. Możesz złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (uodo.gov.pl).</p>
+<h2>6. Pozostałe</h2><p>Podanie adresu e-mail jest dobrowolne, ale bez niego nie możemy zapisać Cię na listę. Nie podejmujemy wobec Ciebie zautomatyzowanych decyzji. Lista nie jest przeznaczona dla osób poniżej 18 lat.</p>` },
+ de: { draft: 'Entwurf: rechtliche Prüfung ausstehend. Noch nicht öffentlich.', h1: 'Datenschutzhinweise zur Logbi-Warteliste', meta: `Stand ${UPDATED}`, body: `
+<p>Diese Hinweise erklären, wie wir mit deinen Daten umgehen, wenn du dich für die Warteliste von Logbi einträgst, einer Tagebuch-App für Medikamente, die nach Plan eingenommen werden. Wir erheben <b>nur deine E-Mail-Adresse</b>. Bitte sende uns keine Angaben zu deiner Gesundheit.</p>
+<h2>1. Verantwortlicher</h2><p>Verantwortlich ist ${C}. Logbi wird derzeit von einer Privatperson vorbereitet. Sobald eine Gesellschaft gegründet ist, die die App herausgibt, übernimmt sie die Warteliste; wir informieren dich vorher per E-Mail, und du kannst dich jederzeit abmelden.</p>
+<h2>2. Welche Daten und wozu</h2><table>
+<tr><th>Daten</th><th>Zweck</th><th>Rechtsgrundlage</th></tr>
+<tr><td>E-Mail-Adresse; Sprachversion des Formulars</td><td>Benachrichtigung zum Start der App und gelegentliche Produktneuigkeiten</td><td>Deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO)</td></tr>
+<tr><td>Zeitpunkt von Anmeldung und Bestätigung, IP-Adresse, Klick auf den Bestätigungslink</td><td>Nachweis der Einwilligung (Double-Opt-in) und Schutz vor Missbrauch</td><td>Berechtigtes Interesse am Nachweis der Einwilligung (Art. 6 Abs. 1 lit. f) und Pflicht aus Art. 7 Abs. 1 DSGVO</td></tr>
+<tr><td>Einfache E-Mail-Statistiken (zugestellt, geöffnet, geklickt)</td><td>Prüfen, ob die E-Mails ankommen</td><td>Berechtigtes Interesse (Art. 6 Abs. 1 lit. f); Widerspruch jederzeit möglich</td></tr>
+</table>
+<p>Unser E-Mail-Dienstleister kann aus der IP-Adresse einen ungefähren Standort (Land oder Stadt) ableiten. Wir nutzen ihn nicht zur Profilbildung. Wir verkaufen keine Daten, setzen keine Werbe-Tracker ein und verknüpfen die Liste nicht mit anderen Daten.</p>
+<h2>3. Auftragsverarbeiter</h2><ul>
+<li><b>Brevo SAS</b> (Frankreich): versendet die Bestätigungs- und Info-E-Mails und speichert die Liste auf Servern in der EU. Einige Unterauftragsverarbeiter sind außerhalb des EWR tätig, auf Grundlage der EU-Standardvertragsklauseln oder des EU-US Data Privacy Framework.</li>
+<li><b>Hostinger</b> (Litauen): betreibt unser Postfach; wenn du uns schreibst, wird deine Nachricht in der EU (Deutschland) gespeichert.</li>
+<li><b>GitHub</b> (GitHub, Inc., USA): stellt diese Website bereit und verarbeitet dabei deine IP-Adresse; wir verwenden hier keine Cookies und keine Analyse.</li></ul>
+<h2>4. Speicherdauer</h2><p>Bis zu deiner Abmeldung oder dem Widerruf der Einwilligung, spätestens 6 Monate nach dem Start der App oder nach Einstellung des Projekts. Den Nachweis der Einwilligung bewahren wir auf, solange wir ihn erbringen müssen (bis zu 3 Jahre nach der Abmeldung).</p>
+<h2>5. Deine Rechte</h2><p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Widerspruch und Datenübertragbarkeit. Du kannst deine Einwilligung jederzeit über den Abmeldelink in jeder E-Mail oder per Nachricht an ${CONTACT} widerrufen; die Rechtmäßigkeit der bisherigen Verarbeitung bleibt unberührt. Du kannst dich bei einer Datenschutz-Aufsichtsbehörde beschweren, insbesondere in dem Land, in dem du wohnst oder arbeitest.</p>
+<h2>6. Sonstiges</h2><p>Die Angabe der E-Mail-Adresse ist freiwillig, ohne sie können wir dich aber nicht eintragen. Es findet keine automatisierte Entscheidungsfindung statt. Die Warteliste richtet sich nicht an Personen unter 18 Jahren.</p>` }
+};
+delete T.de; // German paused until revenue.
+const pick = () => { const q = new URLSearchParams(location.search).get('lang'); if (T[q]) return q; const n = (navigator.language || 'en').slice(0, 2); return T[n] ? n : 'en'; };
+const l = pick(), t = T[l];
+document.documentElement.lang = l; document.title = 'Logbi · ' + t.h1;
+document.getElementById('lang').innerHTML = Object.keys(T).map(k => `<a href="?lang=${k}" class="${k === l ? 'on' : ''}">${k.toUpperCase()}</a>`).join('');
+document.getElementById('doc').innerHTML = `<h1>${t.h1}</h1><p class="meta">${t.meta}</p>${t.body}`;
+</script>
+</body>
+</html>
