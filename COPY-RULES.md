@@ -9,11 +9,13 @@ Maintained by Dawid and Claude. When a rule changes, change it here with a date.
 | Topic | Current decision | Notes |
 |---|---|---|
 | What it is | A logbook: record, remind, display, export. | Not an advisor, coach or calculator. |
-| Where data lives (v1) | **On the phone only. No account.** | **Decided 2026-12-20.** **Plus (paid) ships at launch**, bought through the App Store / Google Play, so no account needed. Sync between devices comes later (method open; leaning towards iCloud / Google Drive, where we never hold the data). Don't advertise it on the site yet. Switching phones is covered by an encrypted export/import. |
-| Free | Logging, reminders, exporting your own data. | Never put someone's own records behind a paywall. |
-| Paid ("Plus") | Extras, e.g. the doctor summary (first one free), cost and refill log, supply counts, household profiles, longer history. | Don't print prices on the site yet. "A paid plan" / "small subscription or one-time purchase" is fine. |
-| Launch | Spring 2027, iPhone and Android. | No exact date on the site. |
-| Who publishes | Dawid as a private person in Poland (no company). | Don't write "we're a team", "our company", or invent an address. |
+| Who pays | People paying for their medication themselves. Plus leads with **refills and spending**. | Free still serves everyone on a schedule. |
+| Where data lives | **On the phone only. No account.** Say "your **health entries** stay on your phone". | No sync at launch. Sync will never use iCloud (Apple 5.1.3(ii)). Don't mention sync. |
+| Free | Logging, reminders, side effects, weight and mood, a basic supply count with a refill reminder, a doctor summary, full export. | Never put someone's own records or export behind a paywall. |
+| Plus (paid, at launch) | Refill windows and renewal reminders, spend log with a yearly summary, household profiles (up to 4 on one phone), longer history. | Prices are decided but **not on the site yet**. "Monthly, yearly, or once for life" is fine. |
+| Trust promises | We remind you before a trial ends; your price stays the same while you're subscribed; nothing free becomes paid; export is always free. | These are commitments. Don't add others. |
+| Platforms | **iPhone first** (spring 2027), Android later. | Don't say "iPhone & Android" without "later". |
+| Who publishes | Dawid as a private person in Poland (no company). | Don't write "our company" or invent an address. |
 
 ## 2. Never on the site (legal red lines)
 
@@ -43,7 +45,11 @@ These protect us from being classed as a medical device and from EU rules on adv
 
 ## 5. Open questions (ask Dawid, don't decide in copy)
 
-- ~~Accounts and E2E sync at launch?~~ Decided 2026-12-20: no. See §1. Site copy: "Your entries stay on your phone. No account needed."
+- ~~Accounts and E2E sync at launch?~~ Decided 2026-12-20: no. See §1.
+- ~~Free/paid split~~ Decided 2026-12-20: see §1 and `reviews/pr-1-claude-2-money-plan.md`.
 
-- Exact free/paid split and prices.
+- When to show prices on the site.
 - German version: written, paused until there's revenue.
+
+## 6. Words to avoid (from the 2026-12-20 legal check)
+"never miss a dose", "improves adherence", "clinical report", "HSA-eligible" (say "a spending summary to keep with your receipts"), "save money on your medication", price comparisons.
