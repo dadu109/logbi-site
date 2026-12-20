@@ -6,23 +6,51 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Logbi · Privacy notice (waitlist)</title>
 <style>
-:root { --ink:#1f2328; --muted:#57606a; --line:#d0d7de; --bg:#fff; --accent:#257de0; }
-@media (prefers-color-scheme: dark) { :root { --ink:#e6edf3; --muted:#9da7b3; --line:#30363d; --bg:#0d1117; --accent:#338ced; } }
-body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 -apple-system, "Segoe UI", Roboto, sans-serif; }
-.wrap { max-width:720px; margin:0 auto; padding:32px 20px 64px; }
-.top { display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; }
-.logo { font-weight:750; font-size:22px; text-decoration:none; color:var(--ink); } .logo span { color:var(--accent); }
-.lang a { color:var(--muted); text-decoration:none; font-size:14px; margin-left:10px; } .lang a.on { color:var(--ink); font-weight:650; }
-h1 { font-size:28px; line-height:1.25; } h2 { font-size:18px; margin-top:28px; }
-.meta { color:var(--muted); font-size:14px; } .draft { background:#fff4d6; color:#5c4400; border-radius:6px; padding:8px 12px; font-size:14px; }
-@media (prefers-color-scheme: dark) { .draft { background:#3a2e0a; color:#f2d98d; } }
-td, th { text-align:left; vertical-align:top; padding:6px 8px; border-bottom:1px solid var(--line); font-size:15px; }
-table { border-collapse:collapse; width:100%; } a { color:var(--accent); }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 200 1000; font-display: swap;
+  src: url("assets/fonts/nunito-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 200 1000; font-display: swap;
+  src: url("assets/fonts/nunito-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+:root { color-scheme: light; --ink: #1c1640; --soft: #4a4470; --faint: #615c86; --bg-a: #f1ecff; --bg-b: #fff5ee; --glow: #ffd9c7;
+  --card: #ffffff; --line: #e6e0f7; --tint: #f4f0ff; --accent: #6b4cf5; --accent-ink: #fff; --ok: #0f7550;
+  --shadow: 0 1px 2px rgba(40,24,110,.06), 0 12px 32px -8px rgba(60,40,140,.16);
+  --font: "Nunito Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --ink: #f1edff; --soft: #c2bbe4; --faint: #9a93c2; --bg-a: #15112b; --bg-b: #1d1426; --glow: transparent;
+  --card: #211c3c; --line: #2f2852; --tint: #2a2449; --accent: #9c87ff; --accent-ink: #140f2e; --ok: #5fd3a3;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 16px 40px -10px rgba(0,0,0,.55); } }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); font: 400 17px/1.6 var(--font); -webkit-font-smoothing: antialiased;
+  background: radial-gradient(900px 600px at 85% -5%, var(--glow), transparent 60%), linear-gradient(170deg, var(--bg-a), var(--bg-b) 60%, var(--bg-a)) fixed; background-color: var(--bg-a); min-height: 100vh; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; }
+.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 850; font-size: 24px; letter-spacing: -.02em; color: var(--ink); }
+.logo svg { width: 32px; height: 32px; }
+.lang { display: flex; gap: 2px; font-size: 14px; font-weight: 700; }
+.lang a { text-decoration: none; color: var(--faint); padding: 7px 10px; border-radius: 999px; }
+.lang a.on { color: var(--ink); background: var(--card); box-shadow: var(--shadow); }
+.wrap { max-width: 800px; margin: 0 auto; padding: 0 22px 72px; }
+#doc { margin-top: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 32px; padding: 48px 52px; box-shadow: var(--shadow); }
+#doc > p, #doc li { max-width: 68ch; }
+h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.08; font-weight: 850; letter-spacing: -.03em; margin: 0; text-wrap: balance; }
+h2 { font-size: 21px; font-weight: 850; letter-spacing: -.01em; margin: 40px 0 8px; }
+p, li { color: var(--soft); }
+strong, b { color: var(--ink); }
+.meta { color: var(--faint); font-size: 15px; margin: 10px 0 24px; }
+.tbl { overflow-x: auto; margin: 16px 0; border: 1px solid var(--line); border-radius: 18px; }
+table { border-collapse: collapse; width: 100%; min-width: 560px; }
+th { background: var(--tint); color: var(--ink); font-weight: 800; font-size: 14px; }
+td, th { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--soft); }
+tr:last-child td { border-bottom: 0; }
+#doc a { color: var(--accent); font-weight: 700; }
+@media (max-width: 560px) { #doc { padding: 28px 20px; border-radius: 24px; } }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><a class="logo" href="./">Log<span>bi</span></a><div class="lang" id="lang"></div></div>
+  <div class="top"><a class="logo" href="./" aria-label="Logbi"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#6b4cf5"/><path d="M11 9.5v15h12" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="11.5" r="2.6" fill="#ffc2a8"/></svg>Logbi</a><div class="lang" id="lang"></div></div>
   <div id="doc"></div>
 </div>
 <script>
@@ -38,12 +66,12 @@ const T = {
  en: { draft: 'Draft: pending legal review. Not yet public.', h1: 'Privacy notice for the Logbi waitlist', meta: `Last updated ${UPDATED}`, body: `
 <p>This notice explains how we handle your data when you join the waitlist for Logbi, a diary app for medication taken on a schedule. The waitlist collects <b>only your email address</b>. Please don't send us any information about your health.</p>
 <h2>1. Who is responsible</h2><p>The controller is ${C}. Logbi is being prepared for launch by a private person. If a company is set up later to publish the app, it will take over the waitlist; we will tell you by email beforehand, and you can unsubscribe at any time.</p>
-<h2>2. What we collect and why</h2><table>
+<h2>2. What we collect and why</h2><div class="tbl"><table>
 <tr><th>Data</th><th>Purpose</th><th>Legal basis</th></tr>
 <tr><td>Email address; the language version you signed up from</td><td>Tell you when the app launches and send occasional product updates</td><td>Your consent (GDPR Art. 6(1)(a))</td></tr>
 <tr><td>Time of sign-up and confirmation, IP address, and the confirmation click</td><td>Prove that you consented (double opt-in) and prevent abuse</td><td>Our legitimate interest in demonstrating consent (Art. 6(1)(f)) and our legal obligation (Art. 7(1))</td></tr>
 <tr><td>Basic email statistics (delivered, opened, clicked)</td><td>Know whether the emails reach people</td><td>Legitimate interest (Art. 6(1)(f)); you can object at any time</td></tr>
-</table>
+</table></div>
 <p>Our email provider may derive an approximate location (country or city) from the IP address. We do not use it to profile you. We do not sell your data, use advertising trackers, or combine the list with other data.</p>
 <h2>3. Who processes it for us</h2><ul>
 <li><b>Brevo SAS</b> (France): sends the confirmation and update emails and stores the list on servers in the EU. Some of its sub-processors operate outside the EEA, under the EU Standard Contractual Clauses or the EU-US Data Privacy Framework.</li>
@@ -55,12 +83,12 @@ const T = {
  pl: { draft: 'Wersja robocza: przed weryfikacją prawną. Jeszcze niepubliczna.', h1: 'Informacja o prywatności – lista oczekujących Logbi', meta: `Ostatnia aktualizacja ${UPDATED}`, body: `
 <p>Ta informacja wyjaśnia, jak przetwarzamy Twoje dane, gdy zapisujesz się na listę oczekujących aplikacji Logbi – dziennika leków przyjmowanych według harmonogramu. Zbieramy <b>wyłącznie Twój adres e-mail</b>. Prosimy, nie przesyłaj nam żadnych informacji o swoim zdrowiu.</p>
 <h2>1. Administrator</h2><p>Administratorem danych jest ${C}. Logbi przygotowuje do startu osoba fizyczna. Jeśli później powstanie spółka, która wyda aplikację, przejmie ona listę; uprzedzimy Cię o tym e-mailem, a z listy możesz wypisać się w każdej chwili.</p>
-<h2>2. Jakie dane i w jakim celu</h2><table>
+<h2>2. Jakie dane i w jakim celu</h2><div class="tbl"><table>
 <tr><th>Dane</th><th>Cel</th><th>Podstawa prawna</th></tr>
 <tr><td>Adres e-mail; wersja językowa formularza</td><td>Powiadomienie o starcie aplikacji i okazjonalne informacje o produkcie</td><td>Twoja zgoda (art. 6 ust. 1 lit. a RODO)</td></tr>
 <tr><td>Czas zapisu i potwierdzenia, adres IP, kliknięcie w link potwierdzający</td><td>Wykazanie zgody (podwójne potwierdzenie) i ochrona przed nadużyciami</td><td>Prawnie uzasadniony interes w wykazaniu zgody (art. 6 ust. 1 lit. f) oraz obowiązek z art. 7 ust. 1 RODO</td></tr>
 <tr><td>Podstawowe statystyki e-maili (dostarczenie, otwarcie, kliknięcie)</td><td>Sprawdzenie, czy wiadomości docierają</td><td>Prawnie uzasadniony interes (art. 6 ust. 1 lit. f); możesz wnieść sprzeciw w każdej chwili</td></tr>
-</table>
+</table></div>
 <p>Nasz dostawca poczty może ustalić przybliżoną lokalizację (kraj lub miasto) na podstawie adresu IP. Nie używamy jej do profilowania. Nie sprzedajemy danych, nie używamy reklamowych narzędzi śledzących i nie łączymy listy z innymi danymi.</p>
 <h2>3. Kto przetwarza dane w naszym imieniu</h2><ul>
 <li><b>Brevo SAS</b> (Francja): wysyła e-maile potwierdzające i informacyjne oraz przechowuje listę na serwerach w UE. Część jego podwykonawców działa poza EOG na podstawie standardowych klauzul umownych UE lub ramowego porozumienia UE–USA w sprawie ochrony danych.</li>
@@ -72,12 +100,12 @@ const T = {
  de: { draft: 'Entwurf: rechtliche Prüfung ausstehend. Noch nicht öffentlich.', h1: 'Datenschutzhinweise zur Logbi-Warteliste', meta: `Stand ${UPDATED}`, body: `
 <p>Diese Hinweise erklären, wie wir mit deinen Daten umgehen, wenn du dich für die Warteliste von Logbi einträgst, einer Tagebuch-App für Medikamente, die nach Plan eingenommen werden. Wir erheben <b>nur deine E-Mail-Adresse</b>. Bitte sende uns keine Angaben zu deiner Gesundheit.</p>
 <h2>1. Verantwortlicher</h2><p>Verantwortlich ist ${C}. Logbi wird derzeit von einer Privatperson vorbereitet. Sobald eine Gesellschaft gegründet ist, die die App herausgibt, übernimmt sie die Warteliste; wir informieren dich vorher per E-Mail, und du kannst dich jederzeit abmelden.</p>
-<h2>2. Welche Daten und wozu</h2><table>
+<h2>2. Welche Daten und wozu</h2><div class="tbl"><table>
 <tr><th>Daten</th><th>Zweck</th><th>Rechtsgrundlage</th></tr>
 <tr><td>E-Mail-Adresse; Sprachversion des Formulars</td><td>Benachrichtigung zum Start der App und gelegentliche Produktneuigkeiten</td><td>Deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO)</td></tr>
 <tr><td>Zeitpunkt von Anmeldung und Bestätigung, IP-Adresse, Klick auf den Bestätigungslink</td><td>Nachweis der Einwilligung (Double-Opt-in) und Schutz vor Missbrauch</td><td>Berechtigtes Interesse am Nachweis der Einwilligung (Art. 6 Abs. 1 lit. f) und Pflicht aus Art. 7 Abs. 1 DSGVO</td></tr>
 <tr><td>Einfache E-Mail-Statistiken (zugestellt, geöffnet, geklickt)</td><td>Prüfen, ob die E-Mails ankommen</td><td>Berechtigtes Interesse (Art. 6 Abs. 1 lit. f); Widerspruch jederzeit möglich</td></tr>
-</table>
+</table></div>
 <p>Unser E-Mail-Dienstleister kann aus der IP-Adresse einen ungefähren Standort (Land oder Stadt) ableiten. Wir nutzen ihn nicht zur Profilbildung. Wir verkaufen keine Daten, setzen keine Werbe-Tracker ein und verknüpfen die Liste nicht mit anderen Daten.</p>
 <h2>3. Auftragsverarbeiter</h2><ul>
 <li><b>Brevo SAS</b> (Frankreich): versendet die Bestätigungs- und Info-E-Mails und speichert die Liste auf Servern in der EU. Einige Unterauftragsverarbeiter sind außerhalb des EWR tätig, auf Grundlage der EU-Standardvertragsklauseln oder des EU-US Data Privacy Framework.</li>

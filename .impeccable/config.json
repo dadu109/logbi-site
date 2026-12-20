@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-20T17:14:24.789Z",
+        "reason": "Lock-screen .screen positions all children absolutely with their own insets; flush detection is a false positive"
+      }
+    ]
+  }
+}
