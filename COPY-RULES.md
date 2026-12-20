@@ -9,7 +9,7 @@ Maintained by Dawid and Claude. When a rule changes, change it here with a date.
 | Topic | Current decision | Notes |
 |---|---|---|
 | What it is | A logbook: record, remind, display, export. | Not an advisor, coach or calculator. |
-| Where data lives (v1) | **On the phone only. No account.** | **Decided 2026-12-20.** Encrypted sync between devices is planned for a later version as a paid Plus feature. Don't advertise it on the site yet. Switching phones is covered by an encrypted export/import. |
+| Where data lives (v1) | **On the phone only. No account.** | **Decided 2026-12-20.** **Plus (paid) ships at launch**, bought through the App Store / Google Play, so no account needed. Sync between devices comes later (method open; leaning towards iCloud / Google Drive, where we never hold the data). Don't advertise it on the site yet. Switching phones is covered by an encrypted export/import. |
 | Free | Logging, reminders, exporting your own data. | Never put someone's own records behind a paywall. |
 | Paid ("Plus") | Extras, e.g. the doctor summary (first one free), cost and refill log, supply counts, household profiles, longer history. | Don't print prices on the site yet. "A paid plan" / "small subscription or one-time purchase" is fine. |
 | Launch | Spring 2027, iPhone and Android. | No exact date on the site. |
