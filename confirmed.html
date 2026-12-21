@@ -58,7 +58,7 @@ footer a:first-child { font-weight: 800; color: var(--accent); text-decoration: 
 <script>
 const T = {
   en: { h1: "You're on the list.", p1: "Thanks for confirming your email. We'll write to you when Logbi is ready, and only rarely before that.", p2: "Changed your mind? Every email has an unsubscribe link.", priv: 'Privacy notice', home: 'Back to logbi.app', not: 'Logbi is a personal diary. It doesn’t give medical advice and doesn’t tell you what or how much to take. Always follow your prescriber’s instructions.' },
-  pl: { h1: 'Jesteś na liście.', p1: 'Dziękujemy za potwierdzenie adresu. Napiszemy, gdy Logbi będzie gotowe – a wcześniej tylko od czasu do czasu.', p2: 'Zmiana zdania? W każdym e-mailu jest link do wypisania się.', priv: 'Informacja o prywatności', home: 'Wróć na logbi.app', not: 'Logbi to osobisty dziennik. Nie udziela porad medycznych i nie mówi, co ani ile przyjąć. Zawsze stosuj się do zaleceń lekarza.' },
+  pl: { h1: 'Jesteś na liście.', p1: 'Dziękujemy za potwierdzenie adresu. Napiszemy, gdy Logbi będzie gotowe – a wcześniej tylko od czasu do czasu.', p2: 'Zmienisz zdanie? W każdej wiadomości znajdziesz link, by zrezygnować z subskrypcji.', priv: 'Informacja o prywatności', home: 'Wróć na logbi.app', not: 'Logbi to osobisty dziennik. Nie udziela porad medycznych i nie mówi, co ani ile przyjąć. Zawsze stosuj się do zaleceń lekarza.' },
 };
 const q = new URLSearchParams(location.search).get('lang');
 const l = T[q] ? q : ((navigator.language || 'en').slice(0, 2) === 'pl' ? 'pl' : 'en');
