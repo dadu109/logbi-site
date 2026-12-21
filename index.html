@@ -96,47 +96,51 @@ form { margin-top: 36px; max-width: 560px; }
   background: radial-gradient(120% 70% at 20% 10%, #b9a6ff 0%, transparent 55%),
               radial-gradient(90% 60% at 90% 55%, #ffb08f 0%, transparent 60%),
               radial-gradient(100% 60% at 10% 100%, #7c5cf0 0%, transparent 65%), #8d72f2; }
-.island { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 104px; height: 30px; background: #0b0816; border-radius: 20px; }
-.lock { position: absolute; top: 58px; left: 0; right: 0; display: grid; justify-items: center; }
-.lock svg { width: 16px; height: 16px; opacity: .9; }
-.date { margin-top: 6px; font-size: 17px; font-weight: 700; opacity: .92; }
-.clock { font-size: 92px; line-height: 1; font-weight: 300; letter-spacing: -.03em; margin-top: 2px; font-variant-numeric: tabular-nums; }
-.notes { position: absolute; left: 12px; right: 12px; top: 232px; display: grid; gap: 8px; }
+.island { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 104px; height: 30px; background: #0b0816; border-radius: 20px; z-index: 2; }
+.status { position: absolute; top: 18px; right: 30px; display: flex; gap: 6px; align-items: center; }
+.status svg { width: 17px; height: 12px; }
+.status svg.bat { width: 26px; }
+.lock { position: absolute; top: 60px; left: 0; right: 0; display: grid; justify-items: center; text-shadow: 0 1px 12px rgba(40, 20, 110, .18); }
+.lock > svg { width: 18px; height: 18px; }
+.date { margin-top: 8px; font-size: 18px; font-weight: 700; letter-spacing: -.01em; color: rgba(255, 255, 255, .92); }
+.clock { font-size: 118px; line-height: .9; font-weight: 800; letter-spacing: -.045em; margin-top: 2px; font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, .9); }
+.notes { position: absolute; left: 12px; right: 12px; top: 262px; display: grid; gap: 8px; }
 .device::before, .device::after { content: ""; position: absolute; width: 4px; border-radius: 2px; background: #2f2850; }
 .device::before { left: -4px; top: 150px; height: 64px; box-shadow: 0 84px 0 #2f2850; }
 .device::after { right: -4px; top: 190px; height: 96px; }
-.note { color: #1c1640; background: rgba(255, 255, 255, .62); -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6);
-  border-radius: 24px; padding: 13px 14px; box-shadow: 0 8px 24px -12px rgba(30, 10, 90, .35); }
-.n-head { display: flex; align-items: center; gap: 9px; font-size: 12.5px; font-weight: 700; color: #4a4470; }
-.n-head .app { width: 22px; height: 22px; }
-.n-head time { margin-left: auto; font-weight: 600; }
-.n-title { margin: 6px 0 0; font-size: 16px; font-weight: 800; }
-.n-body { margin: 1px 0 0; font-size: 14.5px; line-height: 1.35; color: #3a3460; }
-.acts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
-.acts span { text-align: center; font-size: 14px; font-weight: 800; padding: 9px 6px; border-radius: 14px; background: rgba(255, 255, 255, .7); color: #1c1640; }
-.acts .yes { background: #1c1640; color: #fff; position: relative; }
-.done { display: none; }
-.done .n-title { display: flex; align-items: center; gap: 8px; }
-.done .tick { width: 20px; height: 20px; border-radius: 50%; background: #138a5e; display: grid; place-items: center; }
-.done .tick svg { width: 12px; height: 12px; color: #fff; }
-.next { font-size: 13.5px; padding: 11px 14px; }
-.next .n-body { font-size: 13.5px; }
-.corner { position: absolute; bottom: 34px; width: 48px; height: 48px; border-radius: 50%; background: rgba(20, 10, 50, .32);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); display: grid; place-items: center; }
+.glass { -webkit-backdrop-filter: blur(24px) saturate(1.9); backdrop-filter: blur(24px) saturate(1.9);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, .3));
+  border: 1px solid rgba(255, 255, 255, .55);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .85), inset 0 -10px 18px rgba(255, 255, 255, .12), 0 12px 28px -14px rgba(30, 10, 90, .45); }
+.note { display: grid; grid-template-columns: 38px 1fr auto; gap: 11px; align-items: center; color: #15102e; border-radius: 28px; padding: 12px 14px 12px 12px; }
+.note .app { width: 38px; height: 38px; }
+.note time { align-self: start; font-size: 13px; font-weight: 600; color: rgba(21, 16, 46, .6); margin-top: 2px; }
+.n-title { margin: 0; display: flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 800; letter-spacing: -.01em; }
+.n-body { margin: 1px 0 0; font-size: 14.5px; color: rgba(21, 16, 46, .72); display: none; }
+.tick { width: 18px; height: 18px; border-radius: 50%; background: #0f7550; display: none; place-items: center; flex: none; }
+.tick svg { width: 11px; height: 11px; color: #fff; }
+.acts { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; transition: opacity .35s ease, transform .45s cubic-bezier(.16, 1, .3, 1), filter .35s ease; }
+.acts span { text-align: center; font-size: 15px; font-weight: 800; padding: 12px 6px; border-radius: 999px; color: #15102e; }
+.acts .yes { background: rgba(255, 255, 255, .92); border-color: #fff; }
+.logged .n-body { display: block; }
+.logged .tick { display: grid; }
+.logged .acts { opacity: 0; transform: translateY(-10px) scale(.94); filter: blur(4px); }
+.corner { position: absolute; bottom: 34px; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; color: #fff; }
 .corner svg { width: 20px; height: 20px; }
 .corner.l { left: 40px; } .corner.r { right: 40px; }
 .bar { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); width: 130px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.85); }
-.tap { position: absolute; width: 44px; height: 44px; border-radius: 50%; border: 3px solid rgba(255,255,255,.95); background: rgba(255,255,255,.25);
+.tap { position: absolute; left: calc(25% - 22px); top: calc(50% - 22px); width: 44px; height: 44px; border-radius: 50%; border: 3px solid rgba(255,255,255,.95); background: rgba(255,255,255,.25);
   pointer-events: none; opacity: 0; }
 .caption { margin: 18px 0 0; font-size: 13.5px; color: var(--faint); text-align: center; }
 
 /* motion: one authored moment, played once */
-.play .n-due { animation: drop .7s cubic-bezier(.16, 1, .3, 1) .2s both; }
+.play .note { animation: drop .7s cubic-bezier(.16, 1, .3, 1) .2s both; }
+.play .acts { animation: drop .7s cubic-bezier(.16, 1, .3, 1) .45s both; }
 .play .tap { animation: tap 1s cubic-bezier(.16, 1, .3, 1) 1.8s both; }
 .play .acts .yes { animation: press .35s ease 2.05s both; }
-.play .n-due.swap { display: none; }
-.play .done.swap { display: block; animation: settle .6s cubic-bezier(.16, 1, .3, 1) both; }
-.play .next { animation: drop .7s cubic-bezier(.16, 1, .3, 1) 3.2s both; }
+.play.logged .acts { animation: none; }
+.play.logged .note { animation: settle .6s cubic-bezier(.16, 1, .3, 1) both; }
 @keyframes drop { from { opacity: 0; transform: translateY(-18px) scale(.96); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
 @keyframes tap { 0% { opacity: 0; transform: scale(1.6); } 30% { opacity: 1; transform: scale(1); } 70% { opacity: 1; } 100% { opacity: 0; transform: scale(.85); } }
 @keyframes press { 50% { transform: scale(.93); filter: brightness(1.4); } }
@@ -239,8 +243,8 @@ footer p { margin: 24px 0 0; font-size: 14px; color: var(--faint); max-width: 64
   .endcard { padding: 48px 22px; border-radius: 28px; }
   .device { width: 300px; height: 614px; border-radius: 52px; }
   .screen { border-radius: 42px; }
-  .clock { font-size: 80px; }
-  .notes { top: 206px; }
+  .clock { font-size: 100px; }
+  .notes { top: 232px; }
   section { padding: 72px 0; }
   .band { margin: 0 8px; border-radius: 28px; }
   .f, .tier { padding: 22px; border-radius: 24px; }
@@ -263,7 +267,9 @@ footer p { margin: 24px 0 0; font-size: 14px; color: var(--faint); max-width: 64
     <symbol id="i-nosell" viewBox="0 0 24 24"><path d="M3.5 12.5 11 5h7.5v7.5L11 20Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="15" cy="9" r="1.4" fill="currentColor"/><path d="M4 4l16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
     <symbol id="i-tick" viewBox="0 0 12 12"><path d="M2.5 6.3 5 8.6l4.6-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7.5" rx="2" fill="currentColor"/><path d="M5.2 7V5.3a2.8 2.8 0 0 1 5.6 0V7" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-unlock" viewBox="0 0 18 18"><rect x="3" y="8" width="10.5" height="8" rx="2.2" fill="currentColor"/><path d="M10.6 8V5.4a2.9 2.9 0 0 1 5.6-1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 17 12"><path d="M8.5 11.2 6.3 8.6a3.3 3.3 0 0 1 4.4 0Z" fill="currentColor"/><path d="M3.9 6.2a6.6 6.6 0 0 1 9.2 0M1.4 3.6a10 10 0 0 1 14.2 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-bat" viewBox="0 0 26 12"><rect x=".75" y=".75" width="21.5" height="10.5" rx="3.2" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1.5"/><rect x="2.6" y="2.6" width="15" height="6.8" rx="1.8" fill="currentColor"/><path d="M24 4.2v3.6" stroke="currentColor" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round"/></symbol>
     <symbol id="i-torch" viewBox="0 0 20 20"><path d="M7 2h6v3l-1.5 3v9.5h-3V8L7 5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
     <symbol id="i-cam" viewBox="0 0 20 20"><rect x="2" y="5.5" width="16" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="11" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 5.5 8.2 3.5h3.6L13 5.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
   </defs>
@@ -293,22 +299,18 @@ footer p { margin: 24px 0 0; font-size: 14px; color: var(--faint); max-width: 64
       <div class="device" aria-hidden="true">
         <div class="screen" id="screen">
           <div class="island"></div>
-          <div class="lock"><svg><use href="#i-lock"/></svg><div class="date" id="ls-date"></div><div class="clock" id="ls-clock">8:00</div></div>
+          <div class="status"><svg viewBox="0 0 17 12"><use href="#i-wifi"/></svg><svg class="bat" viewBox="0 0 26 12"><use href="#i-bat"/></svg></div>
+          <div class="lock"><svg><use href="#i-unlock"/></svg><div class="date" id="ls-date"></div><div class="clock" id="ls-clock">8:00</div></div>
           <div class="notes">
-            <div class="note n-due" id="n-due">
-              <div class="n-head"><svg class="app"><use href="#i-mark"/></svg>LOGBI<time id="ls-now"></time></div>
-              <p class="n-title" id="ls-t"></p><p class="n-body" id="ls-b"></p>
-              <div class="acts"><span class="yes" id="ls-yes"></span><span id="ls-later"></span></div>
-              <span class="tap" id="tap" style="left:58px;bottom:6px"></span>
+            <div class="note glass" id="note">
+              <svg class="app"><use href="#i-mark"/></svg>
+              <div><p class="n-title"><span class="tick"><svg><use href="#i-tick"/></svg></span><span id="ls-t"></span></p><p class="n-body" id="ls-db"></p></div>
+              <time id="ls-now"></time>
             </div>
-            <div class="note done" id="n-done">
-              <div class="n-head"><svg class="app"><use href="#i-mark"/></svg>LOGBI<time>8:01</time></div>
-              <p class="n-title"><span class="tick"><svg><use href="#i-tick"/></svg></span><span id="ls-dt"></span></p><p class="n-body" id="ls-db"></p>
-            </div>
-            <div class="note next"><div class="n-head"><svg class="app"><use href="#i-mark"/></svg>LOGBI</div><p class="n-body" id="ls-next"></p></div>
+            <div class="acts"><span class="yes glass" id="ls-yes"></span><span class="glass" id="ls-later"></span><span class="tap"></span></div>
           </div>
-          <div class="corner l"><svg><use href="#i-torch"/></svg></div>
-          <div class="corner r"><svg><use href="#i-cam"/></svg></div>
+          <div class="corner l glass"><svg><use href="#i-torch"/></svg></div>
+          <div class="corner r glass"><svg><use href="#i-cam"/></svg></div>
           <div class="bar"></div>
         </div>
       </div>
@@ -342,8 +344,8 @@ const T = {
   ct: 'Email me once when Logbi launches, plus the odd product update. Unsubscribe any time. <a href="privacy.html?lang=en">Privacy notice</a>.',
   need: 'Enter a valid email and tick the box.', ok: 'Almost there. Check your inbox to confirm.', fail: 'That didn’t go through. Check your connection and try again.',
   chips: [['user', 'No account'], ['eye', 'No ads or tracking'], ['nosell', 'Never sold']],
-  ls: { date: 'Thursday 17 December', now: 'now', t: 'Weekly injection due', b: 'Tap Taken once you’ve had it.',
-        yes: 'Taken', later: 'Later', dt: 'Logged at 8:01', db: 'Weekly injection · Saved on this phone.', next: 'Next reminder: Thursday 24 December, 8:00' },
+  ls: { date: 'Thursday 17 December', now: 'now', t: 'Weekly injection due',
+        yes: 'Taken', later: 'Later', dt: 'Logged at 8:01', db: 'Weekly injection' },
   cap: 'Preview with sample entries. The app arrives in spring 2027.',
   h2a: 'Three things, <em>done well.</em>',
   steps: [['Log', 'Injections or tablets on any schedule: daily, weekly, or whenever you need. With time, place and a note.'],
@@ -384,8 +386,8 @@ const T = {
   ct: 'Wyślemy Ci e-mail, gdy Logbi będzie dostępne, i od czasu do czasu napiszemy o nowościach. Z subskrypcji możesz zrezygnować w każdej chwili. <a href="privacy.html?lang=pl">Informacja o prywatności</a>.',
   need: 'Wpisz poprawny e-mail i zaznacz zgodę.', ok: 'Prawie gotowe. Potwierdź adres w swojej skrzynce.', fail: 'Nie udało się wysłać. Sprawdź połączenie i spróbuj ponownie.',
   chips: [['user', 'Bez konta'], ['eye', 'Bez reklam i śledzenia'], ['nosell', 'Nigdy nie sprzedajemy danych']],
-  ls: { date: 'czwartek, 17 grudnia', now: 'teraz', t: 'Pora na cotygodniowy zastrzyk', b: 'Stuknij „Przyjęty”, gdy będzie po wszystkim.',
-        yes: 'Przyjęty', later: 'Później', dt: 'Zapisano o 8:01', db: 'Cotygodniowy zastrzyk · Zapisano w telefonie.', next: 'Następne przypomnienie: czwartek 24 grudnia, 8:00' },
+  ls: { date: 'czwartek, 17 grudnia', now: 'teraz', t: 'Czas na zastrzyk',
+        yes: 'Przyjęty', later: 'Później', dt: 'Zapisano o 8:01', db: 'Cotygodniowy zastrzyk' },
   cap: 'Podgląd z przykładowymi wpisami. Aplikacja pojawi się wiosną 2027.',
   h2a: 'Trzy rzeczy, <em>dopracowane.</em>',
   steps: [['Zapisuj', 'Zastrzyki lub tabletki według dowolnego planu: codziennie, co tydzień albo w razie potrzeby. Z godziną, miejscem i notatką.'],
@@ -433,8 +435,8 @@ function render(l) {
   $('chips').innerHTML = t.chips.map(([i, s]) => `<li>${icon(i)}${esc(s)}</li>`).join('');
 
   const s = t.ls;
-  $('ls-date').textContent = s.date; $('ls-now').textContent = s.now; $('ls-t').textContent = s.t; $('ls-b').textContent = s.b;
-  $('ls-yes').textContent = s.yes; $('ls-later').textContent = s.later; $('ls-dt').textContent = s.dt; $('ls-db').textContent = s.db; $('ls-next').textContent = s.next;
+  $('ls-date').textContent = s.date; $('ls-now').textContent = s.now; $('ls-t').textContent = s.t;
+  $('ls-yes').textContent = s.yes; $('ls-later').textContent = s.later; $('ls-db').textContent = s.db;
 
   const v = t.vig, [lg, nt, sh] = [v.log, v.notice, v.share];
   const vigs = [
@@ -475,10 +477,10 @@ render(pick());
 
 // The lock-screen moment: reminder arrives, "Taken" is tapped, it becomes a logged entry. Plays once.
 (() => {
-  const scr = $('screen'), due = $('n-due'), done = $('n-done');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) { due.style.display = 'none'; done.style.display = 'block'; $('ls-clock').textContent = '8:01'; return; }
-  const go = () => { scr.classList.add('play'); setTimeout(() => { due.classList.add('swap'); done.classList.add('swap'); $('ls-clock').textContent = '8:01'; }, 2550); };
+  const scr = $('screen'), t = T[document.documentElement.lang] || T.en;
+  const log = () => { scr.classList.add('logged'); $('ls-t').textContent = t.ls.dt; $('ls-now').textContent = '8:01'; $('ls-clock').textContent = '8:01'; };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return log();
+  const go = () => { scr.classList.add('play'); setTimeout(log, 2550); };
   if (!('IntersectionObserver' in window)) return go();
   const io = new IntersectionObserver(es => { if (es.some(e => e.intersectionRatio >= .6)) { io.disconnect(); go(); } }, { threshold: [0, .6] });
   io.observe(scr);
