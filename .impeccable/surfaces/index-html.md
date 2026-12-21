@@ -17,7 +17,7 @@ OWN-WORLD: A soft lavender-to-peach daylight gradient ground (#efe9ff to #fff6f0
 
 STORY: The visitor reads "made for your weekly injection, your health entries stay on your phone" and sees the reminder become "Logged · 08:12" in two taps. They scan Log / Notice / Share, the "won't do" list and fair pricing, then join the waitlist from the hero or the closing band.
 
-FIRST VIEWPORT: The sketch's split. Left: headline, lead, pill email field + violet button, consent line. Right: a large lock-screen device (wallpaper gradient, 8:00 Thursday clock) with a discreet Logbi notification ("Thursday reminder", actions Done / In 1 hour) that never names the medication on a locked screen; when scrolled into view it animates once to "Logged at 8:12 · Saved on this phone.". There are privacy chips under the form.
+FIRST VIEWPORT: The sketch's split. Left: headline, lead, pill email field + violet button, consent line. Right: a large lock-screen device (wallpaper gradient, 8:00 Thursday clock) with a self-explanatory Logbi notification ("Weekly injection due", actions Taken / Later) that names the routine but never a medicine; when scrolled into view "Taken" is tapped and it becomes "Logged at 8:01 · Weekly injection · Saved on this phone", then the next reminder drops in. There are privacy chips under the form.
 
 FORM: Canon (the category standard), chosen by the user on the decision page with the steer "the phone is super generic", resolved to a lock-screen moment. seed:1ca35f2a06b02def (roll declined in favour of canon).
 

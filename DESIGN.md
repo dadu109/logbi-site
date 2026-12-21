@@ -139,7 +139,7 @@ components:
 
 **Creative North Star: "Thursday, 8:00"**
 
-Logbi looks like a calm, well-made phone app seen in morning light. It is the category standard (a friendly modern app page) done carefully, at the level of Oura and Bearable. One thing is its own: the lock-screen moment. A discreet Thursday reminder turns into "Logged · 8:12" in two taps. Everything else on the page supports that moment and the promise behind it: your health entries stay on your phone.
+Logbi looks like a calm, well-made phone app seen in morning light. It is the category standard (a friendly modern app page) done carefully, at the level of Oura and Bearable. One thing is its own: the lock-screen moment. A "Weekly injection due" reminder turns into "Logged at 8:01" with one tap on Taken. Everything else on the page supports that moment and the promise behind it: your health entries stay on your phone.
 
 The ground is a soft lavender-to-peach daylight gradient with a warm peach glow at the top right. Text is a deep ink-violet, and there is one confident violet for actions. Surfaces are white cards with generous radii and soft violet-tinted ambient shadows. Every control is a pill. In dark mode the daylight becomes a deep violet night: the glow goes away, cards darken to violet-grey, and the violet gets lighter. The system rejects the cream-paper editorial look with serifs, flat grey templated sections, and the generic phone mockup made of stacked grey cards.
 
@@ -229,7 +229,7 @@ Feature cards are white with 28px radius, a hairline border, card lift, and 28px
 The header has the logo (a violet rounded-square mark with an ink "L" and a peach dot, plus 850 wordmark), a translucent launch-date pill, and a pill language switch where the active language is a white pill with card lift.
 
 ### Signature: Lock-Screen Moment
-A 340 x 696 device (#231d3d bezel, inset 2px #4a4170 rim, side buttons) holds a wallpaper made of lavender, peach, and violet radial gradients. It shows a 92px weight-300 tabular clock, then frosted notifications (white at 62%, 24px radius) with a 12.5px app header, an 800 title, and two action tiles (Done in ink, In 1 hour in white). When 60% of it is visible it plays once: the notification drops in (.7s, cubic-bezier(.16,1,.3,1)), a tap ring presses Done, the card settles into "Logged · 8:12" with a green tick, and the next-reminder note drops in at 3.2s. Reduced motion shows the end state with no tap ring. The locked screen never names the medication.
+A 340 x 696 device (#231d3d bezel, inset 2px #4a4170 rim, side buttons) holds a wallpaper made of lavender, peach, and violet radial gradients. It shows a 92px weight-300 tabular clock, then frosted notifications (white at 62%, 24px radius) with a 12.5px app header, an 800 title, and two action tiles (Done in ink, In 1 hour in white). When 60% of it is visible it plays once: the notification drops in (.7s, cubic-bezier(.16,1,.3,1)), a tap ring presses Taken, the card settles into "Logged at 8:01" with a green tick, and the next-reminder note drops in at 3.2s. Reduced motion shows the end state with no tap ring. The locked screen never names the medication.
 
 ### Won't-Do Band
 The one dark band on the page: Ink Violet (dark mode #0d0a1e) with a 40px radius, inset 16px from the page edges. It holds a two-column list with hairline (white 12%) top rules, 36px translucent discs with amber X marks, 21px 800 titles, and Band Soft descriptions. Headline emphasis is light violet.
@@ -246,7 +246,7 @@ The closing call to action: a 150deg gradient (#4a2fcc to #5f40e6 to #9a4fa6), 4
 - **Do** make every control a pill (999px) and every container a large rounded card (28 to 40px) with a 1px hairline and the card-lift shadow.
 - **Do** self-host fonts (latin + latin-ext) so Polish renders in the same face.
 - **Do** keep motion to one authored moment that plays once on view and resolves to a still end state under reduced motion.
-- **Do** label app UI as illustrative, and keep the lock screen discreet ("Thursday reminder", never a drug name).
+- **Do** label app UI as illustrative, and keep the lock screen self-explanatory but generic ("Weekly injection due"; name the routine, never a medicine).
 
 ### Don't:
 - **Don't** return to cream paper, serif display type, or the green editorial palette.

@@ -302,7 +302,7 @@ footer p { margin: 24px 0 0; font-size: 14px; color: var(--faint); max-width: 64
               <span class="tap" id="tap" style="left:58px;bottom:6px"></span>
             </div>
             <div class="note done" id="n-done">
-              <div class="n-head"><svg class="app"><use href="#i-mark"/></svg>LOGBI<time>8:12</time></div>
+              <div class="n-head"><svg class="app"><use href="#i-mark"/></svg>LOGBI<time>8:01</time></div>
               <p class="n-title"><span class="tick"><svg><use href="#i-tick"/></svg></span><span id="ls-dt"></span></p><p class="n-body" id="ls-db"></p>
             </div>
             <div class="note next"><div class="n-head"><svg class="app"><use href="#i-mark"/></svg>LOGBI</div><p class="n-body" id="ls-next"></p></div>
@@ -342,14 +342,14 @@ const T = {
   ct: 'Email me once when Logbi launches, plus the odd product update. Unsubscribe any time. <a href="privacy.html?lang=en">Privacy notice</a>.',
   need: 'Enter a valid email and tick the box.', ok: 'Almost there. Check your inbox to confirm.', fail: 'That didn’t go through. Check your connection and try again.',
   chips: [['user', 'No account'], ['eye', 'No ads or tracking'], ['nosell', 'Never sold']],
-  ls: { date: 'Thursday 17 December', now: 'now', t: 'Thursday reminder', b: 'Time for your weekly entry.',
-        yes: 'Done', later: 'In 1 hour', dt: 'Logged at 8:12', db: 'Saved on this phone.', next: 'Next reminder: Thursday, 8:00' },
+  ls: { date: 'Thursday 17 December', now: 'now', t: 'Weekly injection due', b: 'Tap Taken once you’ve had it.',
+        yes: 'Taken', later: 'Later', dt: 'Logged at 8:01', db: 'Weekly injection · Saved on this phone.', next: 'Next reminder: Thursday 24 December, 8:00' },
   cap: 'Preview with sample entries. The app arrives in spring 2027.',
   h2a: 'Three things, <em>done well.</em>',
   steps: [['Log', 'Injections or tablets on any schedule: daily, weekly, or whenever you need. With time, place and a note.'],
           ['Notice', 'Side effects, weight and how you feel, on one timeline next to what you took.'],
           ['Share', 'A tidy summary of your own entries to show your doctor. Or export everything, any time.']],
-  vig: { log: ['Log injection', 'Thu 8:12', ['Left abdomen', 'Right abdomen', 'Left thigh', 'Right thigh'], 'Save'],
+  vig: { log: ['Log injection', 'Thu 8:01', ['Left abdomen', 'Right abdomen', 'Left thigh', 'Right thigh'], 'Save'],
          notice: ['This week', 'Dec 14–20', [['', 'Injection taken', 'Left abdomen', 'Thu'], ['o', 'Felt queasy', 'Mild · passed by evening', 'Fri'], ['g', 'Weight', '84.2 kg', 'Sat']]],
          share: ['Summary', 'Sample', [['Period', 'Nov 20 – Dec 17'], ['Injections logged', '4'], ['Side effects noted', '3, all mild'], ['Weight, last logged', '84.2 kg']], ['Share PDF', 'Export all']] },
   h2b: 'What Logbi <em>won’t</em> do.',
@@ -384,14 +384,14 @@ const T = {
   ct: 'Wyślemy Ci e-mail, gdy Logbi będzie dostępne, i od czasu do czasu napiszemy o nowościach. Z subskrypcji możesz zrezygnować w każdej chwili. <a href="privacy.html?lang=pl">Informacja o prywatności</a>.',
   need: 'Wpisz poprawny e-mail i zaznacz zgodę.', ok: 'Prawie gotowe. Potwierdź adres w swojej skrzynce.', fail: 'Nie udało się wysłać. Sprawdź połączenie i spróbuj ponownie.',
   chips: [['user', 'Bez konta'], ['eye', 'Bez reklam i śledzenia'], ['nosell', 'Nigdy nie sprzedajemy danych']],
-  ls: { date: 'czwartek, 17 grudnia', now: 'teraz', t: 'Czwartkowe przypomnienie', b: 'Pora na cotygodniowy wpis.',
-        yes: 'Gotowe', later: 'Za godzinę', dt: 'Zapisano o 8:12', db: 'Zapisano w telefonie.', next: 'Następne przypomnienie: czwartek, 8:00' },
+  ls: { date: 'czwartek, 17 grudnia', now: 'teraz', t: 'Pora na cotygodniowy zastrzyk', b: 'Stuknij „Przyjęty”, gdy będzie po wszystkim.',
+        yes: 'Przyjęty', later: 'Później', dt: 'Zapisano o 8:01', db: 'Cotygodniowy zastrzyk · Zapisano w telefonie.', next: 'Następne przypomnienie: czwartek 24 grudnia, 8:00' },
   cap: 'Podgląd z przykładowymi wpisami. Aplikacja pojawi się wiosną 2027.',
   h2a: 'Trzy rzeczy, <em>dopracowane.</em>',
   steps: [['Zapisuj', 'Zastrzyki lub tabletki według dowolnego planu: codziennie, co tydzień albo w razie potrzeby. Z godziną, miejscem i notatką.'],
           ['Obserwuj', 'Skutki uboczne, waga i samopoczucie na jednej osi czasu, obok przyjętych leków.'],
           ['Pokaż', 'Przejrzyste podsumowanie Twoich wpisów dla lekarza. Możesz też w każdej chwili wyeksportować wszystkie dane.']],
-  vig: { log: ['Zapisz zastrzyk', 'czw. 8:12', ['Lewa strona brzucha', 'Prawa strona brzucha', 'Lewe udo', 'Prawe udo'], 'Zapisz'],
+  vig: { log: ['Zapisz zastrzyk', 'czw. 8:01', ['Lewa strona brzucha', 'Prawa strona brzucha', 'Lewe udo', 'Prawe udo'], 'Zapisz'],
          notice: ['Ten tydzień', '14–20 grudnia', [['', 'Zastrzyk przyjęty', 'Lewa strona brzucha', 'czw.'], ['o', 'Mdłości', 'Łagodne · minęły wieczorem', 'pt.'], ['g', 'Waga', '84,2 kg', 'sob.']]],
          share: ['Podsumowanie', 'Przykład', [['Okres', '20 lis – 17 gru'], ['Zapisane zastrzyki', '4'], ['Skutki uboczne', '3, wszystkie łagodne'], ['Waga, ostatni wpis', '84,2 kg']], ['Udostępnij PDF', 'Eksportuj']] },
   h2b: 'Czego Logbi <em>nie</em> robi.',
@@ -477,8 +477,8 @@ render(pick());
 (() => {
   const scr = $('screen'), due = $('n-due'), done = $('n-done');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) { due.style.display = 'none'; done.style.display = 'block'; $('ls-clock').textContent = '8:12'; return; }
-  const go = () => { scr.classList.add('play'); setTimeout(() => { due.classList.add('swap'); done.classList.add('swap'); $('ls-clock').textContent = '8:12'; }, 2550); };
+  if (reduce) { due.style.display = 'none'; done.style.display = 'block'; $('ls-clock').textContent = '8:01'; return; }
+  const go = () => { scr.classList.add('play'); setTimeout(() => { due.classList.add('swap'); done.classList.add('swap'); $('ls-clock').textContent = '8:01'; }, 2550); };
   if (!('IntersectionObserver' in window)) return go();
   const io = new IntersectionObserver(es => { if (es.some(e => e.intersectionRatio >= .6)) { io.disconnect(); go(); } }, { threshold: [0, .6] });
   io.observe(scr);
